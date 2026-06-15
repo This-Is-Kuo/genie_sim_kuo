@@ -1,0 +1,17 @@
+digraph {
+    rankdir=LR;
+    box_to_conveyor_packages -> right_side_conveyor;
+    box_to_conveyor_packages -> front_package_cart;
+    front_package_cart -> parcel_target;
+    front_package_cart -> parcel_white;
+    front_package_cart -> parcel_red;
+    front_package_cart -> parcel_brown_large_1;
+    front_package_cart -> parcel_brown_large_2;
+    front_package_cart -> parcel_label_small;
+    front_package_cart -> parcel_side_left;
+    front_package_cart -> parcel_side_right;
+    front_package_cart -> parcel_soft_back;
+    front_package_cart -> parcel_soft_front;
+    front_package_cart -> parcel_soft_middle;
+    front_package_cart -> parcel_soft_left_top;
+}

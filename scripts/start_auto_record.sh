@@ -17,7 +17,7 @@ PROJECT_ROOT=$(pwd)
 source $PROJECT_ROOT/../record_env/bin/activate
 
 # Default parameters
-OUTPUT_DIR="$PROJECT_ROOT/output/recording_data"
+OUTPUT_DIR="$PROJECT_ROOT/output"
 FINAL_OUTPUT_DIR=""
 TIMEOUT=60
 IMAGE_TIMEOUT=30.0

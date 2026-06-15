@@ -1,0 +1,2555 @@
+#usda 1.0
+(
+    customLayerData = {
+        dictionary cameraSettings = {
+            dictionary Front = {
+                double3 position = (5, 0, 0)
+                double radius = 5
+            }
+            dictionary Perspective = {
+                double3 position = (3.3980099600392912, 3.337043262906749, 2.1022754112181747)
+                double3 target = (-0.4082929778413522, -0.27324868802875724, 0.7682155767820833)
+            }
+            dictionary Right = {
+                double3 position = (0, -5, 0)
+                double radius = 5
+            }
+            dictionary Top = {
+                double3 position = (0, 0, 5)
+                double radius = 5
+            }
+            string boundCamera = "/OmniverseKit_Persp"
+        }
+        dictionary omni_layer = {
+            dictionary locked = {
+            }
+            dictionary muteness = {
+            }
+        }
+        dictionary renderSettings = {
+        }
+    }
+    endTimeCode = 1000000
+    metersPerUnit = 1
+    startTimeCode = 0
+    timeCodesPerSecond = 60
+    upAxis = "Z"
+)
+
+def "Render" (
+    hide_in_stage_window = true
+    no_delete = true
+)
+{
+    def "OmniverseKit"
+    {
+        def "HydraTextures" (
+            hide_in_stage_window = true
+            no_delete = true
+        )
+        {
+            def RenderProduct "omni_kit_widget_viewport_ViewportTexture_0" (
+                prepend apiSchemas = ["OmniRtxSettingsCommonAdvancedAPI_1", "OmniRtxSettingsRtAdvancedAPI_1", "OmniRtxSettingsPtAdvancedAPI_1", "OmniRtxPostColorGradingAPI_1", "OmniRtxPostChromaticAberrationAPI_1", "OmniRtxPostBloomPhysicalAPI_1", "OmniRtxPostMatteObjectAPI_1", "OmniRtxPostCompositingAPI_1", "OmniRtxPostDofAPI_1", "OmniRtxPostMotionBlurAPI_1", "OmniRtxPostTvNoiseAPI_1", "OmniRtxPostTonemapIrayReinhardAPI_1", "OmniRtxPostDebugSettingsAPI_1", "OmniRtxDebugSettingsAPI_1"]
+                hide_in_stage_window = true
+                no_delete = true
+            )
+            {
+                rel camera = </OmniverseKit_Persp>
+                token omni:rtx:background:source:texture:textureMode = "repeatMirrored"
+                token omni:rtx:background:source:type = "domeLight"
+                bool omni:rtx:dlss:frameGeneration = 0
+                string[] omni:rtx:material:db:flattener:ior_constant = ["ior_constant", "glass_ior"]
+                string[] omni:rtx:material:db:flattener:reflection_roughness_constant = ["reflection_roughness_constant", "frosting_roughness"]
+                string[] omni:rtx:material:db:flattener:transmittance_color = ["transmittance_color", "glass_color"]
+                bool omni:rtx:material:db:nonVisualMaterialCSV:enabled = 0
+                bool omni:rtx:material:db:syncLoads = 1
+                token omni:rtx:post:aa:op = "dlss"
+                token omni:rtx:post:dlss:execMode = "performance"
+                bool omni:rtx:post:registeredCompositing:invertColorCorrection = 1
+                bool omni:rtx:post:registeredCompositing:invertToneMap = 1
+                int omni:rtx:pt:clampSpp = 64
+                bool omni:rtx:pt:denoising:enabled = 1
+                bool omni:rtx:pt:lightcache:cached:dontResolveConflicts = 1
+                int omni:rtx:pt:limits:maxBounces = 4
+                int omni:rtx:pt:limits:maxGlossyBounces = 6
+                int omni:rtx:pt:maxSamplesPerLaunch = 2073600
+                int omni:rtx:pt:maxVolumeBounces = 4
+                int omni:rtx:pt:mgpu:maxPixelsPerRegionExponent = 12
+                int omni:rtx:pt:samplesPerIteration = 64
+                int omni:rtx:pt:samplesPerPixel = 64
+                bool omni:rtx:raytracing:picking:occluded:enabled = 0
+                token omni:rtx:rendermode
+                color3f omni:rtx:rt:ambientLight:color = (0.1, 0.1, 0.1)
+                bool omni:rtx:rt:demoire = 0
+                bool omni:rtx:rt:ecoMode:enabled
+                int omni:rtx:rt:iesTextureRes = 1024
+                bool omni:rtx:rt:indexdirect:enabled = 1
+                token omni:rtx:rt:indexdirect:NanoVDBCompression = "None"
+                bool omni:rtx:rt:indexdirect:NanoVDBCompressionDither = 1
+                bool omni:rtx:rt:indexdirect:showDetailledMemoryInfo = 0
+                int omni:rtx:rt:indexdirect:svo:brickBorder = 0
+                int3 omni:rtx:rt:indexdirect:svo:brickSize = (32, 32, 32)
+                token omni:rtx:rt:indexdirect:volumeType = "IndeXSVO"
+                bool omni:rtx:rt:lightcache:spatialCache:dontResolveConflicts = 1
+                bool omni:rtx:scene:hydra:materialSyncLoads = 1
+                bool omni:rtx:scene:hydra:mdlMaterialWarmup = 1
+                int omni:rtx:scene:hydra:subdivision:refinementLevel = 0
+                uint omni:rtx:viewTile:limit = 4294967295
+                rel orderedVars = </Render/Vars/LdrColor>
+                custom bool overrideClipRange = 0
+                uniform int2 resolution = (1280, 720)
+            }
+
+            def RenderProduct "Replicator" (
+                prepend apiSchemas = ["OmniRtxSettingsCommonAdvancedAPI_1", "OmniRtxSettingsRtAdvancedAPI_1", "OmniRtxSettingsPtAdvancedAPI_1", "OmniRtxPostColorGradingAPI_1", "OmniRtxPostChromaticAberrationAPI_1", "OmniRtxPostBloomPhysicalAPI_1", "OmniRtxPostMatteObjectAPI_1", "OmniRtxPostCompositingAPI_1", "OmniRtxPostDofAPI_1", "OmniRtxPostMotionBlurAPI_1", "OmniRtxPostTvNoiseAPI_1", "OmniRtxPostTonemapIrayReinhardAPI_1", "OmniRtxPostDebugSettingsAPI_1", "OmniRtxDebugSettingsAPI_1"]
+                hide_in_stage_window = true
+                no_delete = true
+            )
+            {
+                rel camera = </genie/gripper_l_base_link/Left_Camera>
+                token omni:rtx:background:source:texture:textureMode = "repeatMirrored"
+                token omni:rtx:background:source:type = "domeLight"
+                bool omni:rtx:dlss:frameGeneration = 0
+                string[] omni:rtx:material:db:flattener:ior_constant = ["ior_constant", "glass_ior"]
+                string[] omni:rtx:material:db:flattener:reflection_roughness_constant = ["reflection_roughness_constant", "frosting_roughness"]
+                string[] omni:rtx:material:db:flattener:transmittance_color = ["transmittance_color", "glass_color"]
+                bool omni:rtx:material:db:nonVisualMaterialCSV:enabled = 0
+                bool omni:rtx:material:db:syncLoads = 1
+                token omni:rtx:post:aa:op = "dlss"
+                token omni:rtx:post:dlss:execMode = "performance"
+                bool omni:rtx:post:registeredCompositing:invertColorCorrection = 1
+                bool omni:rtx:post:registeredCompositing:invertToneMap = 1
+                int omni:rtx:pt:clampSpp = 64
+                bool omni:rtx:pt:denoising:enabled = 1
+                bool omni:rtx:pt:lightcache:cached:dontResolveConflicts = 1
+                int omni:rtx:pt:limits:maxBounces = 4
+                int omni:rtx:pt:limits:maxGlossyBounces = 6
+                int omni:rtx:pt:maxSamplesPerLaunch = 2073600
+                int omni:rtx:pt:maxVolumeBounces = 4
+                int omni:rtx:pt:mgpu:maxPixelsPerRegionExponent = 12
+                int omni:rtx:pt:samplesPerIteration = 64
+                int omni:rtx:pt:samplesPerPixel = 64
+                bool omni:rtx:raytracing:picking:occluded:enabled = 0
+                color3f omni:rtx:rt:ambientLight:color = (0.1, 0.1, 0.1)
+                bool omni:rtx:rt:demoire = 0
+                bool omni:rtx:rt:ecoMode:enabled
+                int omni:rtx:rt:iesTextureRes = 1024
+                bool omni:rtx:rt:indexdirect:enabled = 1
+                token omni:rtx:rt:indexdirect:NanoVDBCompression = "None"
+                bool omni:rtx:rt:indexdirect:NanoVDBCompressionDither = 1
+                bool omni:rtx:rt:indexdirect:showDetailledMemoryInfo = 0
+                int omni:rtx:rt:indexdirect:svo:brickBorder = 0
+                int3 omni:rtx:rt:indexdirect:svo:brickSize = (32, 32, 32)
+                token omni:rtx:rt:indexdirect:volumeType = "IndeXSVO"
+                bool omni:rtx:rt:lightcache:spatialCache:dontResolveConflicts = 1
+                bool omni:rtx:scene:hydra:materialSyncLoads = 1
+                bool omni:rtx:scene:hydra:mdlMaterialWarmup = 1
+                int omni:rtx:scene:hydra:subdivision:refinementLevel = 0
+                uint omni:rtx:viewTile:limit = 4294967295
+                rel orderedVars = </Render/Vars/LdrColor>
+                custom bool overrideClipRange = 0
+                uniform int2 resolution = (1280, 1056)
+            }
+
+            def RenderProduct "Replicator_01" (
+                prepend apiSchemas = ["OmniRtxSettingsCommonAdvancedAPI_1", "OmniRtxSettingsRtAdvancedAPI_1", "OmniRtxSettingsPtAdvancedAPI_1", "OmniRtxPostColorGradingAPI_1", "OmniRtxPostChromaticAberrationAPI_1", "OmniRtxPostBloomPhysicalAPI_1", "OmniRtxPostMatteObjectAPI_1", "OmniRtxPostCompositingAPI_1", "OmniRtxPostDofAPI_1", "OmniRtxPostMotionBlurAPI_1", "OmniRtxPostTvNoiseAPI_1", "OmniRtxPostTonemapIrayReinhardAPI_1", "OmniRtxPostDebugSettingsAPI_1", "OmniRtxDebugSettingsAPI_1"]
+                hide_in_stage_window = true
+                no_delete = true
+            )
+            {
+                rel camera = </genie/gripper_r_base_link/Right_Camera>
+                token omni:rtx:background:source:texture:textureMode = "repeatMirrored"
+                token omni:rtx:background:source:type = "domeLight"
+                bool omni:rtx:dlss:frameGeneration = 0
+                string[] omni:rtx:material:db:flattener:ior_constant = ["ior_constant", "glass_ior"]
+                string[] omni:rtx:material:db:flattener:reflection_roughness_constant = ["reflection_roughness_constant", "frosting_roughness"]
+                string[] omni:rtx:material:db:flattener:transmittance_color = ["transmittance_color", "glass_color"]
+                bool omni:rtx:material:db:nonVisualMaterialCSV:enabled = 0
+                bool omni:rtx:material:db:syncLoads = 1
+                token omni:rtx:post:aa:op = "dlss"
+                token omni:rtx:post:dlss:execMode = "performance"
+                bool omni:rtx:post:registeredCompositing:invertColorCorrection = 1
+                bool omni:rtx:post:registeredCompositing:invertToneMap = 1
+                int omni:rtx:pt:clampSpp = 64
+                bool omni:rtx:pt:denoising:enabled = 1
+                bool omni:rtx:pt:lightcache:cached:dontResolveConflicts = 1
+                int omni:rtx:pt:limits:maxBounces = 4
+                int omni:rtx:pt:limits:maxGlossyBounces = 6
+                int omni:rtx:pt:maxSamplesPerLaunch = 2073600
+                int omni:rtx:pt:maxVolumeBounces = 4
+                int omni:rtx:pt:mgpu:maxPixelsPerRegionExponent = 12
+                int omni:rtx:pt:samplesPerIteration = 64
+                int omni:rtx:pt:samplesPerPixel = 64
+                bool omni:rtx:raytracing:picking:occluded:enabled = 0
+                color3f omni:rtx:rt:ambientLight:color = (0.1, 0.1, 0.1)
+                bool omni:rtx:rt:demoire = 0
+                bool omni:rtx:rt:ecoMode:enabled
+                int omni:rtx:rt:iesTextureRes = 1024
+                bool omni:rtx:rt:indexdirect:enabled = 1
+                token omni:rtx:rt:indexdirect:NanoVDBCompression = "None"
+                bool omni:rtx:rt:indexdirect:NanoVDBCompressionDither = 1
+                bool omni:rtx:rt:indexdirect:showDetailledMemoryInfo = 0
+                int omni:rtx:rt:indexdirect:svo:brickBorder = 0
+                int3 omni:rtx:rt:indexdirect:svo:brickSize = (32, 32, 32)
+                token omni:rtx:rt:indexdirect:volumeType = "IndeXSVO"
+                bool omni:rtx:rt:lightcache:spatialCache:dontResolveConflicts = 1
+                bool omni:rtx:scene:hydra:materialSyncLoads = 1
+                bool omni:rtx:scene:hydra:mdlMaterialWarmup = 1
+                int omni:rtx:scene:hydra:subdivision:refinementLevel = 0
+                uint omni:rtx:viewTile:limit = 4294967295
+                rel orderedVars = </Render/Vars/LdrColor>
+                custom bool overrideClipRange = 0
+                uniform int2 resolution = (1280, 1056)
+            }
+
+            def RenderProduct "Replicator_02" (
+                prepend apiSchemas = ["OmniRtxSettingsCommonAdvancedAPI_1", "OmniRtxSettingsRtAdvancedAPI_1", "OmniRtxSettingsPtAdvancedAPI_1", "OmniRtxPostColorGradingAPI_1", "OmniRtxPostChromaticAberrationAPI_1", "OmniRtxPostBloomPhysicalAPI_1", "OmniRtxPostMatteObjectAPI_1", "OmniRtxPostCompositingAPI_1", "OmniRtxPostDofAPI_1", "OmniRtxPostMotionBlurAPI_1", "OmniRtxPostTvNoiseAPI_1", "OmniRtxPostTonemapIrayReinhardAPI_1", "OmniRtxPostDebugSettingsAPI_1", "OmniRtxDebugSettingsAPI_1"]
+                hide_in_stage_window = true
+                no_delete = true
+            )
+            {
+                rel camera = </genie/head_link3/head_front_Camera>
+                token omni:rtx:background:source:texture:textureMode = "repeatMirrored"
+                token omni:rtx:background:source:type = "domeLight"
+                bool omni:rtx:dlss:frameGeneration = 0
+                string[] omni:rtx:material:db:flattener:ior_constant = ["ior_constant", "glass_ior"]
+                string[] omni:rtx:material:db:flattener:reflection_roughness_constant = ["reflection_roughness_constant", "frosting_roughness"]
+                string[] omni:rtx:material:db:flattener:transmittance_color = ["transmittance_color", "glass_color"]
+                bool omni:rtx:material:db:nonVisualMaterialCSV:enabled = 0
+                bool omni:rtx:material:db:syncLoads = 1
+                token omni:rtx:post:aa:op = "dlss"
+                token omni:rtx:post:dlss:execMode = "performance"
+                bool omni:rtx:post:registeredCompositing:invertColorCorrection = 1
+                bool omni:rtx:post:registeredCompositing:invertToneMap = 1
+                int omni:rtx:pt:clampSpp = 64
+                bool omni:rtx:pt:denoising:enabled = 1
+                bool omni:rtx:pt:lightcache:cached:dontResolveConflicts = 1
+                int omni:rtx:pt:limits:maxBounces = 4
+                int omni:rtx:pt:limits:maxGlossyBounces = 6
+                int omni:rtx:pt:maxSamplesPerLaunch = 2073600
+                int omni:rtx:pt:maxVolumeBounces = 4
+                int omni:rtx:pt:mgpu:maxPixelsPerRegionExponent = 12
+                int omni:rtx:pt:samplesPerIteration = 64
+                int omni:rtx:pt:samplesPerPixel = 64
+                bool omni:rtx:raytracing:picking:occluded:enabled = 0
+                color3f omni:rtx:rt:ambientLight:color = (0.1, 0.1, 0.1)
+                bool omni:rtx:rt:demoire = 0
+                bool omni:rtx:rt:ecoMode:enabled
+                int omni:rtx:rt:iesTextureRes = 1024
+                bool omni:rtx:rt:indexdirect:enabled = 1
+                token omni:rtx:rt:indexdirect:NanoVDBCompression = "None"
+                bool omni:rtx:rt:indexdirect:NanoVDBCompressionDither = 1
+                bool omni:rtx:rt:indexdirect:showDetailledMemoryInfo = 0
+                int omni:rtx:rt:indexdirect:svo:brickBorder = 0
+                int3 omni:rtx:rt:indexdirect:svo:brickSize = (32, 32, 32)
+                token omni:rtx:rt:indexdirect:volumeType = "IndeXSVO"
+                bool omni:rtx:rt:lightcache:spatialCache:dontResolveConflicts = 1
+                bool omni:rtx:scene:hydra:materialSyncLoads = 1
+                bool omni:rtx:scene:hydra:mdlMaterialWarmup = 1
+                int omni:rtx:scene:hydra:subdivision:refinementLevel = 0
+                uint omni:rtx:viewTile:limit = 4294967295
+                rel orderedVars = </Render/Vars/LdrColor>
+                custom bool overrideClipRange = 0
+                uniform int2 resolution = (640, 400)
+            }
+        }
+    }
+
+    def RenderSettings "OmniverseGlobalRenderSettings" (
+        prepend apiSchemas = ["OmniRtxSettingsGlobalRtAdvancedAPI_1", "OmniRtxSettingsGlobalPtAdvancedAPI_1"]
+        no_delete = true
+    )
+    {
+        rel products = [
+            </Render/OmniverseKit/HydraTextures/omni_kit_widget_viewport_ViewportTexture_0>,
+            </Render/OmniverseKit/HydraTextures/Replicator>,
+            </Render/OmniverseKit/HydraTextures/Replicator_01>,
+            </Render/OmniverseKit/HydraTextures/Replicator_02>,
+        ]
+    }
+
+    def "Vars"
+    {
+        def RenderVar "LdrColor" (
+            hide_in_stage_window = true
+            no_delete = true
+        )
+        {
+            uniform string sourceName = "LdrColor"
+        }
+    }
+}
+
+def PhysicsScene "physicsScene" (
+    prepend apiSchemas = ["PhysxSceneAPI"]
+)
+{
+    vector3f physics:gravityDirection = (0, 0, -1)
+    float physics:gravityMagnitude = 9.81
+    uniform token physxScene:broadphaseType = "MBP"
+    bool physxScene:enableCCD = 1
+    bool physxScene:enableGPUDynamics = 0
+    bool physxScene:enableStabilization = 0
+    uint physxScene:gpuFoundLostAggregatePairsCapacity = 33554432
+    uint physxScene:gpuFoundLostPairsCapacity = 2097152
+    uint physxScene:gpuMaxRigidContactCount = 8388608
+    uint physxScene:gpuMaxRigidPatchCount = 163840
+    uint physxScene:gpuTotalAggregatePairsCapacity = 2097152
+    uniform token physxScene:solverType = "TGS"
+    uint physxScene:timeStepsPerSecond = 120
+}
+
+def Xform "Workspace" (
+    prepend references = @./source/geniesim/benchmark/config/llm_task/box_to_conveyor_packages/0/scene.usda@
+)
+{
+    over "Objects"
+    {
+        over "front_package_cart"
+        {
+            quatf xformOp:orient = (0.70710677, 0, 0, 0.70710677)
+            double3 xformOp:translate = (0.18000000715255737, 0.8600000143051147, 0.8370000123977661)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            over "entity"
+            {
+                quatf xformOp:orient = (0.70711017, 0.7071034, -1.2101559e-8, 3.004517e-8)
+                double3 xformOp:translate = (2.9802322387695312e-8, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                over "PhysicsMaterial" (
+                    prepend apiSchemas = ["PhysicsMaterialAPI", "PhysxMaterialAPI"]
+                )
+                {
+                    float physics:dynamicFriction = 0.3
+                    float physics:staticFriction = 0.5
+                    uniform token physxMaterial:frictionCombineMode = "max"
+                }
+            }
+        }
+
+        over "right_side_conveyor"
+        {
+            quatf xformOp:orient = (0.70710677, 0, 0, -0.70710677)
+            float3 xformOp:scale = (0.85, 0.85, 0.85)
+            double3 xformOp:translate = (1.4908712892126776, 0.7200000286102319, 0.4280000030994414)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            over "entity"
+            {
+                quatf xformOp:orient = (0.70711, 0.70710355, 1.2101563e-8, 1.21016726e-8)
+                double3 xformOp:translate = (0, -1.1920928955078125e-7, -5.960464477539063e-8)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                over "PhysicsMaterial" (
+                    prepend apiSchemas = ["PhysicsMaterialAPI", "PhysxMaterialAPI"]
+                )
+                {
+                    float physics:dynamicFriction = 0.3
+                    float physics:staticFriction = 0.5
+                    uniform token physxMaterial:frictionCombineMode = "max"
+                }
+
+                over "body"
+                {
+                    quatf xformOp:orient = (1, 0, -0, 0)
+                    double3 xformOp:translate = (0, -5.960464477539063e-8, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                }
+
+                over "part_00"
+                {
+                    quatd xformOp:orient = (1, 0, -0, 0)
+                    double3 xformOp:translate = (0, -5.960464477539063e-8, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                }
+            }
+        }
+
+        over "parcel_target"
+        {
+            over "entity"
+            {
+                over "PhysicsMaterial" (
+                    prepend apiSchemas = ["PhysicsMaterialAPI", "PhysxMaterialAPI"]
+                )
+                {
+                    float physics:dynamicFriction = 0.3
+                    float physics:staticFriction = 0.5
+                    uniform token physxMaterial:frictionCombineMode = "max"
+                }
+            }
+        }
+
+        over "parcel_white"
+        {
+            over "entity"
+            {
+                over "PhysicsMaterial" (
+                    prepend apiSchemas = ["PhysicsMaterialAPI", "PhysxMaterialAPI"]
+                )
+                {
+                    float physics:dynamicFriction = 0.3
+                    float physics:staticFriction = 0.5
+                    uniform token physxMaterial:frictionCombineMode = "max"
+                }
+            }
+        }
+
+        over "parcel_red"
+        {
+            over "entity"
+            {
+                over "PhysicsMaterial" (
+                    prepend apiSchemas = ["PhysicsMaterialAPI", "PhysxMaterialAPI"]
+                )
+                {
+                    float physics:dynamicFriction = 0.3
+                    float physics:staticFriction = 0.5
+                    uniform token physxMaterial:frictionCombineMode = "max"
+                }
+            }
+        }
+
+        over "parcel_brown_large_1"
+        {
+            over "entity"
+            {
+                over "PhysicsMaterial" (
+                    prepend apiSchemas = ["PhysicsMaterialAPI", "PhysxMaterialAPI"]
+                )
+                {
+                    float physics:dynamicFriction = 0.3
+                    float physics:staticFriction = 0.5
+                }
+            }
+        }
+
+        over "parcel_brown_large_2"
+        {
+            over "entity"
+            {
+                over "PhysicsMaterial" (
+                    prepend apiSchemas = ["PhysicsMaterialAPI", "PhysxMaterialAPI"]
+                )
+                {
+                    float physics:dynamicFriction = 0.3
+                    float physics:staticFriction = 0.5
+                    uniform token physxMaterial:frictionCombineMode = "max"
+                }
+            }
+        }
+
+        over "parcel_label_small"
+        {
+            over "entity"
+            {
+                over "PhysicsMaterial" (
+                    prepend apiSchemas = ["PhysicsMaterialAPI", "PhysxMaterialAPI"]
+                )
+                {
+                    float physics:dynamicFriction = 0.3
+                    float physics:staticFriction = 0.5
+                    uniform token physxMaterial:frictionCombineMode = "max"
+                }
+            }
+        }
+
+        over "parcel_side_left"
+        {
+            over "entity"
+            {
+                over "PhysicsMaterial" (
+                    prepend apiSchemas = ["PhysicsMaterialAPI", "PhysxMaterialAPI"]
+                )
+                {
+                    float physics:dynamicFriction = 0.3
+                    float physics:staticFriction = 0.5
+                    uniform token physxMaterial:frictionCombineMode = "max"
+                }
+            }
+        }
+
+        over "parcel_side_right"
+        {
+            over "entity"
+            {
+                over "PhysicsMaterial" (
+                    prepend apiSchemas = ["PhysicsMaterialAPI", "PhysxMaterialAPI"]
+                )
+                {
+                    float physics:dynamicFriction = 0.3
+                    float physics:staticFriction = 0.5
+                    uniform token physxMaterial:frictionCombineMode = "max"
+                }
+            }
+        }
+    }
+}
+
+def Xform "genie" (
+    append apiSchemas = ["SemanticsLabelsAPI:class"]
+    prepend references = @./source/geniesim/assets/robot/G2_omnipicker/robot_fix.usda@
+)
+{
+    token[] semantics:labels:class = ["robot"]
+    quatd xformOp:orient = (1, 0, 0, 0)
+    double3 xformOp:translate = (0.24469000101089478, 0.09324999898672104, 0)
+    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+    over "base_link" (
+        append apiSchemas = ["SemanticsLabelsAPI:class"]
+    )
+    {
+        token[] semantics:labels:class = ["robot"]
+
+        def "visuals" (
+            append apiSchemas = ["SemanticsLabelsAPI:class"]
+        )
+        {
+            token[] semantics:labels:class = ["robot"]
+
+            def "base_link" (
+                append apiSchemas = ["SemanticsLabelsAPI:class"]
+            )
+            {
+                token[] semantics:labels:class = ["robot"]
+            }
+        }
+
+        def "collisions" (
+            append apiSchemas = ["SemanticsLabelsAPI:class"]
+        )
+        {
+            token[] semantics:labels:class = ["robot"]
+
+            def "base_link_coarse_0" (
+                append apiSchemas = ["SemanticsLabelsAPI:class"]
+            )
+            {
+                token[] semantics:labels:class = ["robot"]
+            }
+
+            def "base_link_coarse_1" (
+                append apiSchemas = ["SemanticsLabelsAPI:class"]
+            )
+            {
+                token[] semantics:labels:class = ["robot"]
+            }
+
+            def "base_link_coarse_2" (
+                append apiSchemas = ["SemanticsLabelsAPI:class"]
+            )
+            {
+                token[] semantics:labels:class = ["robot"]
+            }
+        }
+    }
+
+    over "body_link1" (
+        append apiSchemas = ["SemanticsLabelsAPI:class"]
+    )
+    {
+        token[] semantics:labels:class = ["robot"]
+
+        def "visuals" (
+            append apiSchemas = ["SemanticsLabelsAPI:class"]
+        )
+        {
+            token[] semantics:labels:class = ["robot"]
+
+            def "body_link1" (
+                append apiSchemas = ["SemanticsLabelsAPI:class"]
+            )
+            {
+                token[] semantics:labels:class = ["robot"]
+            }
+        }
+
+        def "collisions" (
+            append apiSchemas = ["SemanticsLabelsAPI:class"]
+        )
+        {
+            token[] semantics:labels:class = ["robot"]
+
+            def "Cylinder" (
+                append apiSchemas = ["SemanticsLabelsAPI:class"]
+            )
+            {
+                token[] semantics:labels:class = ["robot"]
+            }
+
+            def "Cylinder_001" (
+                append apiSchemas = ["SemanticsLabelsAPI:class"]
+            )
+            {
+                token[] semantics:labels:class = ["robot"]
+            }
+
+            def "Cube" (
+                append apiSchemas = ["SemanticsLabelsAPI:class"]
+            )
+            {
+                token[] semantics:labels:class = ["robot"]
+            }
+
+            def "Cube_001" (
+                append apiSchemas = ["SemanticsLabelsAPI:class"]
+            )
+            {
+                token[] semantics:labels:class = ["robot"]
+            }
+
+            def "Cube_002" (
+                append apiSchemas = ["SemanticsLabelsAPI:class"]
+            )
+            {
+                token[] semantics:labels:class = ["robot"]
+            }
+        }
+    }
+
+    over "body_link2" (
+        append apiSchemas = ["SemanticsLabelsAPI:class"]
+    )
+    {
+        token[] semantics:labels:class = ["robot"]
+
+        def "visuals" (
+            append apiSchemas = ["SemanticsLabelsAPI:class"]
+        )
+        {
+            token[] semantics:labels:class = ["robot"]
+
+            def "body_link2" (
+                append apiSchemas = ["SemanticsLabelsAPI:class"]
+            )
+            {
+                token[] semantics:labels:class = ["robot"]
+            }
+        }
+
+        def "collisions" (
+            append apiSchemas = ["SemanticsLabelsAPI:class"]
+        )
+        {
+            token[] semantics:labels:class = ["robot"]
+
+            def "body_link2_convex_0" (
+                append apiSchemas = ["SemanticsLabelsAPI:class"]
+            )
+            {
+                token[] semantics:labels:class = ["robot"]
+            }
+        }
+    }
+
+    over "body_link3" (
+        append apiSchemas = ["SemanticsLabelsAPI:class"]
+    )
+    {
+        token[] semantics:labels:class = ["robot"]
+
+        def "visuals" (
+            append apiSchemas = ["SemanticsLabelsAPI:class"]
+        )
+        {
+            token[] semantics:labels:class = ["robot"]
+
+            def "body_link3" (
+                append apiSchemas = ["SemanticsLabelsAPI:class"]
+            )
+            {
+                token[] semantics:labels:class = ["robot"]
+            }
+        }
+
+        def "collisions" (
+            append apiSchemas = ["SemanticsLabelsAPI:class"]
+        )
+        {
+            token[] semantics:labels:class = ["robot"]
+
+            def "body_link3_convex_0" (
+                append apiSchemas = ["SemanticsLabelsAPI:class"]
+            )
+            {
+                token[] semantics:labels:class = ["robot"]
+            }
+        }
+    }
+
+    over "body_link4" (
+        append apiSchemas = ["SemanticsLabelsAPI:class"]
+    )
+    {
+        token[] semantics:labels:class = ["robot"]
+
+        def "visuals" (
+            append apiSchemas = ["SemanticsLabelsAPI:class"]
+        )
+        {
+            token[] semantics:labels:class = ["robot"]
+
+            def "body_link4" (
+                append apiSchemas = ["SemanticsLabelsAPI:class"]
+            )
+            {
+                token[] semantics:labels:class = ["robot"]
+            }
+        }
+
+        def "collisions" (
+            append apiSchemas = ["SemanticsLabelsAPI:class"]
+        )
+        {
+            token[] semantics:labels:class = ["robot"]
+
+            def "body_link4_convex_1" (
+                append apiSchemas = ["SemanticsLabelsAPI:class"]
+            )
+            {
+                token[] semantics:labels:class = ["robot"]
+            }
+
+            def "body_link4_convex_2" (
+                append apiSchemas = ["SemanticsLabelsAPI:class"]
+            )
+            {
+                token[] semantics:labels:class = ["robot"]
+            }
+
+            def "body_link4_convex_3" (
+                append apiSchemas = ["SemanticsLabelsAPI:class"]
+            )
+            {
+                token[] semantics:labels:class = ["robot"]
+            }
+        }
+    }
+
+    over "body_link5" (
+        append apiSchemas = ["SemanticsLabelsAPI:class"]
+    )
+    {
+        token[] semantics:labels:class = ["robot"]
+
+        def "visuals" (
+            append apiSchemas = ["SemanticsLabelsAPI:class"]
+        )
+        {
+            token[] semantics:labels:class = ["robot"]
+
+            def "body_link5" (
+                append apiSchemas = ["SemanticsLabelsAPI:class"]
+            )
+            {
+                token[] semantics:labels:class = ["robot"]
+            }
+        }
+
+        def "collisions" (
+            append apiSchemas = ["SemanticsLabelsAPI:class"]
+        )
+        {
+            token[] semantics:labels:class = ["robot"]
+
+            def "body_link5_convex_0" (
+                append apiSchemas = ["SemanticsLabelsAPI:class"]
+            )
+            {
+                token[] semantics:labels:class = ["robot"]
+            }
+        }
+    }
+
+    over "head_base_link" (
+        append apiSchemas = ["SemanticsLabelsAPI:class"]
+    )
+    {
+        token[] semantics:labels:class = ["robot"]
+
+        def "visuals" (
+            append apiSchemas = ["SemanticsLabelsAPI:class"]
+        )
+        {
+            token[] semantics:labels:class = ["robot"]
+        }
+
+        def "collisions" (
+            append apiSchemas = ["SemanticsLabelsAPI:class"]
+        )
+        {
+            token[] semantics:labels:class = ["robot"]
+        }
+    }
+
+    over "head_link1" (
+        append apiSchemas = ["SemanticsLabelsAPI:class"]
+    )
+    {
+        token[] semantics:labels:class = ["robot"]
+
+        def "visuals" (
+            append apiSchemas = ["SemanticsLabelsAPI:class"]
+        )
+        {
+            token[] semantics:labels:class = ["robot"]
+
+            def "head_link1" (
+                append apiSchemas = ["SemanticsLabelsAPI:class"]
+            )
+            {
+                token[] semantics:labels:class = ["robot"]
+            }
+        }
+
+        def "collisions" (
+            append apiSchemas = ["SemanticsLabelsAPI:class"]
+        )
+        {
+            token[] semantics:labels:class = ["robot"]
+
+            def "head_link1_convex_0" (
+                append apiSchemas = ["SemanticsLabelsAPI:class"]
+            )
+            {
+                token[] semantics:labels:class = ["robot"]
+            }
+        }
+    }
+
+    over "head_link2" (
+        append apiSchemas = ["SemanticsLabelsAPI:class"]
+    )
+    {
+        token[] semantics:labels:class = ["robot"]
+
+        def "visuals" (
+            append apiSchemas = ["SemanticsLabelsAPI:class"]
+        )
+        {
+            token[] semantics:labels:class = ["robot"]
+
+            def "head_link2" (
+                append apiSchemas = ["SemanticsLabelsAPI:class"]
+            )
+            {
+                token[] semantics:labels:class = ["robot"]
+            }
+        }
+
+        def "collisions" (
+            append apiSchemas = ["SemanticsLabelsAPI:class"]
+        )
+        {
+            token[] semantics:labels:class = ["robot"]
+
+            def "head_link2_convex_0" (
+                append apiSchemas = ["SemanticsLabelsAPI:class"]
+            )
+            {
+                token[] semantics:labels:class = ["robot"]
+            }
+        }
+    }
+
+    over "head_link3" (
+        append apiSchemas = ["SemanticsLabelsAPI:class"]
+    )
+    {
+        token[] semantics:labels:class = ["robot"]
+
+        def "visuals" (
+            append apiSchemas = ["SemanticsLabelsAPI:class"]
+        )
+        {
+            token[] semantics:labels:class = ["robot"]
+
+            def "head_link3" (
+                append apiSchemas = ["SemanticsLabelsAPI:class"]
+            )
+            {
+                token[] semantics:labels:class = ["robot"]
+            }
+        }
+
+        def "collisions" (
+            append apiSchemas = ["SemanticsLabelsAPI:class"]
+        )
+        {
+            token[] semantics:labels:class = ["robot"]
+
+            def "head_link3_convex_0" (
+                append apiSchemas = ["SemanticsLabelsAPI:class"]
+            )
+            {
+                token[] semantics:labels:class = ["robot"]
+            }
+        }
+    }
+
+    over "arm_base_link" (
+        append apiSchemas = ["SemanticsLabelsAPI:class"]
+    )
+    {
+        token[] semantics:labels:class = ["robot"]
+
+        def "visuals" (
+            append apiSchemas = ["SemanticsLabelsAPI:class"]
+        )
+        {
+            token[] semantics:labels:class = ["robot"]
+        }
+
+        def "collisions" (
+            append apiSchemas = ["SemanticsLabelsAPI:class"]
+        )
+        {
+            token[] semantics:labels:class = ["robot"]
+        }
+    }
+
+    over "arm_l_link1" (
+        append apiSchemas = ["SemanticsLabelsAPI:class"]
+    )
+    {
+        token[] semantics:labels:class = ["robot"]
+
+        def "visuals" (
+            append apiSchemas = ["SemanticsLabelsAPI:class"]
+        )
+        {
+            token[] semantics:labels:class = ["robot"]
+
+            def "default_visual" (
+                append apiSchemas = ["SemanticsLabelsAPI:class"]
+            )
+            {
+                token[] semantics:labels:class = ["robot"]
+            }
+        }
+
+        def "collisions" (
+            append apiSchemas = ["SemanticsLabelsAPI:class"]
+        )
+        {
+            token[] semantics:labels:class = ["robot"]
+
+            def "arm_l_link1_convex_0" (
+                append apiSchemas = ["SemanticsLabelsAPI:class"]
+            )
+            {
+                token[] semantics:labels:class = ["robot"]
+            }
+        }
+    }
+
+    over "arm_l_link2" (
+        append apiSchemas = ["SemanticsLabelsAPI:class"]
+    )
+    {
+        token[] semantics:labels:class = ["robot"]
+
+        def "visuals" (
+            append apiSchemas = ["SemanticsLabelsAPI:class"]
+        )
+        {
+            token[] semantics:labels:class = ["robot"]
+
+            def "default_visual" (
+                append apiSchemas = ["SemanticsLabelsAPI:class"]
+            )
+            {
+                token[] semantics:labels:class = ["robot"]
+            }
+        }
+
+        def "collisions" (
+            append apiSchemas = ["SemanticsLabelsAPI:class"]
+        )
+        {
+            token[] semantics:labels:class = ["robot"]
+
+            def "arm_l_link2_convex_0" (
+                append apiSchemas = ["SemanticsLabelsAPI:class"]
+            )
+            {
+                token[] semantics:labels:class = ["robot"]
+            }
+        }
+    }
+
+    over "arm_l_link3" (
+        append apiSchemas = ["SemanticsLabelsAPI:class"]
+    )
+    {
+        token[] semantics:labels:class = ["robot"]
+
+        def "visuals" (
+            append apiSchemas = ["SemanticsLabelsAPI:class"]
+        )
+        {
+            token[] semantics:labels:class = ["robot"]
+
+            def "default_visual" (
+                append apiSchemas = ["SemanticsLabelsAPI:class"]
+            )
+            {
+                token[] semantics:labels:class = ["robot"]
+            }
+        }
+
+        def "collisions" (
+            append apiSchemas = ["SemanticsLabelsAPI:class"]
+        )
+        {
+            token[] semantics:labels:class = ["robot"]
+
+            def "arm_l_link3_convex_0" (
+                append apiSchemas = ["SemanticsLabelsAPI:class"]
+            )
+            {
+                token[] semantics:labels:class = ["robot"]
+            }
+        }
+    }
+
+    over "arm_l_link4" (
+        append apiSchemas = ["SemanticsLabelsAPI:class"]
+    )
+    {
+        token[] semantics:labels:class = ["robot"]
+
+        def "visuals" (
+            append apiSchemas = ["SemanticsLabelsAPI:class"]
+        )
+        {
+            token[] semantics:labels:class = ["robot"]
+
+            def "default_visual" (
+                append apiSchemas = ["SemanticsLabelsAPI:class"]
+            )
+            {
+                token[] semantics:labels:class = ["robot"]
+            }
+        }
+
+        def "collisions" (
+            append apiSchemas = ["SemanticsLabelsAPI:class"]
+        )
+        {
+            token[] semantics:labels:class = ["robot"]
+
+            def "arm_l_link4_convex_0" (
+                append apiSchemas = ["SemanticsLabelsAPI:class"]
+            )
+            {
+                token[] semantics:labels:class = ["robot"]
+            }
+        }
+    }
+
+    over "arm_l_link5" (
+        append apiSchemas = ["SemanticsLabelsAPI:class"]
+    )
+    {
+        token[] semantics:labels:class = ["robot"]
+
+        def "visuals" (
+            append apiSchemas = ["SemanticsLabelsAPI:class"]
+        )
+        {
+            token[] semantics:labels:class = ["robot"]
+
+            def "default_visual" (
+                append apiSchemas = ["SemanticsLabelsAPI:class"]
+            )
+            {
+                token[] semantics:labels:class = ["robot"]
+            }
+        }
+
+        def "collisions" (
+            append apiSchemas = ["SemanticsLabelsAPI:class"]
+        )
+        {
+            token[] semantics:labels:class = ["robot"]
+
+            def "arm_l_link5_convex_0" (
+                append apiSchemas = ["SemanticsLabelsAPI:class"]
+            )
+            {
+                token[] semantics:labels:class = ["robot"]
+            }
+        }
+    }
+
+    over "arm_l_link6" (
+        append apiSchemas = ["SemanticsLabelsAPI:class"]
+    )
+    {
+        token[] semantics:labels:class = ["robot"]
+
+        def "visuals" (
+            append apiSchemas = ["SemanticsLabelsAPI:class"]
+        )
+        {
+            token[] semantics:labels:class = ["robot"]
+
+            def "default_visual" (
+                append apiSchemas = ["SemanticsLabelsAPI:class"]
+            )
+            {
+                token[] semantics:labels:class = ["robot"]
+            }
+        }
+
+        def "collisions" (
+            append apiSchemas = ["SemanticsLabelsAPI:class"]
+        )
+        {
+            token[] semantics:labels:class = ["robot"]
+
+            def "arm_l_link6_convex_0" (
+                append apiSchemas = ["SemanticsLabelsAPI:class"]
+            )
+            {
+                token[] semantics:labels:class = ["robot"]
+            }
+        }
+    }
+
+    over "arm_l_link7" (
+        append apiSchemas = ["SemanticsLabelsAPI:class"]
+    )
+    {
+        token[] semantics:labels:class = ["robot"]
+
+        def "visuals" (
+            append apiSchemas = ["SemanticsLabelsAPI:class"]
+        )
+        {
+            token[] semantics:labels:class = ["robot"]
+
+            def "default_visual" (
+                append apiSchemas = ["SemanticsLabelsAPI:class"]
+            )
+            {
+                token[] semantics:labels:class = ["robot"]
+            }
+        }
+
+        def "collisions" (
+            append apiSchemas = ["SemanticsLabelsAPI:class"]
+        )
+        {
+            token[] semantics:labels:class = ["robot"]
+
+            def "arm_l_link7_convex_0" (
+                append apiSchemas = ["SemanticsLabelsAPI:class"]
+            )
+            {
+                token[] semantics:labels:class = ["robot"]
+            }
+        }
+    }
+
+    over "arm_l_end_link" (
+        append apiSchemas = ["SemanticsLabelsAPI:class"]
+    )
+    {
+        token[] semantics:labels:class = ["robot"]
+
+        def "visuals" (
+            append apiSchemas = ["SemanticsLabelsAPI:class"]
+        )
+        {
+            token[] semantics:labels:class = ["robot"]
+        }
+
+        def "collisions" (
+            append apiSchemas = ["SemanticsLabelsAPI:class"]
+        )
+        {
+            token[] semantics:labels:class = ["robot"]
+        }
+    }
+
+    over "gripper_l_base_link" (
+        append apiSchemas = ["SemanticsLabelsAPI:class"]
+    )
+    {
+        token[] semantics:labels:class = ["robot"]
+
+        def "visuals" (
+            append apiSchemas = ["SemanticsLabelsAPI:class"]
+        )
+        {
+            token[] semantics:labels:class = ["robot"]
+
+            def "gripper_base_link" (
+                append apiSchemas = ["SemanticsLabelsAPI:class"]
+            )
+            {
+                token[] semantics:labels:class = ["robot"]
+            }
+        }
+
+        def "collisions" (
+            append apiSchemas = ["SemanticsLabelsAPI:class"]
+        )
+        {
+            token[] semantics:labels:class = ["robot"]
+
+            def "gripper_l_base_link_convex_0" (
+                append apiSchemas = ["SemanticsLabelsAPI:class"]
+            )
+            {
+                token[] semantics:labels:class = ["robot"]
+            }
+        }
+
+        def "Cam_L" (
+            append apiSchemas = ["SemanticsLabelsAPI:class"]
+        )
+        {
+            token[] semantics:labels:class = ["robot"]
+
+            def "Cam" (
+                append apiSchemas = ["SemanticsLabelsAPI:class"]
+            )
+            {
+                token[] semantics:labels:class = ["robot"]
+            }
+        }
+    }
+
+    over "gripper_l_inner_link1" (
+        append apiSchemas = ["SemanticsLabelsAPI:class"]
+    )
+    {
+        token[] semantics:labels:class = ["robot"]
+
+        def "visuals" (
+            append apiSchemas = ["SemanticsLabelsAPI:class"]
+        )
+        {
+            token[] semantics:labels:class = ["robot"]
+
+            def "inner_link1" (
+                append apiSchemas = ["SemanticsLabelsAPI:class"]
+            )
+            {
+                token[] semantics:labels:class = ["robot"]
+            }
+        }
+    }
+
+    over "gripper_l_inner_link3" (
+        append apiSchemas = ["SemanticsLabelsAPI:class"]
+    )
+    {
+        token[] semantics:labels:class = ["robot"]
+
+        def "visuals" (
+            append apiSchemas = ["SemanticsLabelsAPI:class"]
+        )
+        {
+            token[] semantics:labels:class = ["robot"]
+
+            def "inner_link3" (
+                append apiSchemas = ["SemanticsLabelsAPI:class"]
+            )
+            {
+                token[] semantics:labels:class = ["robot"]
+            }
+        }
+    }
+
+    over "gripper_l_inner_link4" (
+        append apiSchemas = ["SemanticsLabelsAPI:class"]
+    )
+    {
+        token[] semantics:labels:class = ["robot"]
+
+        def "visuals" (
+            append apiSchemas = ["SemanticsLabelsAPI:class"]
+        )
+        {
+            token[] semantics:labels:class = ["robot"]
+
+            def "inner_link4" (
+                append apiSchemas = ["SemanticsLabelsAPI:class"]
+            )
+            {
+                token[] semantics:labels:class = ["robot"]
+            }
+        }
+    }
+
+    over "gripper_l_inner_link2" (
+        append apiSchemas = ["SemanticsLabelsAPI:class"]
+    )
+    {
+        token[] semantics:labels:class = ["robot"]
+
+        def "visuals" (
+            append apiSchemas = ["SemanticsLabelsAPI:class"]
+        )
+        {
+            token[] semantics:labels:class = ["robot"]
+
+            def "inner_link2" (
+                append apiSchemas = ["SemanticsLabelsAPI:class"]
+            )
+            {
+                token[] semantics:labels:class = ["robot"]
+            }
+        }
+    }
+
+    over "gripper_l_outer_link1" (
+        append apiSchemas = ["SemanticsLabelsAPI:class"]
+    )
+    {
+        token[] semantics:labels:class = ["robot"]
+
+        def "visuals" (
+            append apiSchemas = ["SemanticsLabelsAPI:class"]
+        )
+        {
+            token[] semantics:labels:class = ["robot"]
+
+            def "outer_link1" (
+                append apiSchemas = ["SemanticsLabelsAPI:class"]
+            )
+            {
+                token[] semantics:labels:class = ["robot"]
+            }
+        }
+    }
+
+    over "gripper_l_outer_link3" (
+        append apiSchemas = ["SemanticsLabelsAPI:class"]
+    )
+    {
+        token[] semantics:labels:class = ["robot"]
+
+        def "visuals" (
+            append apiSchemas = ["SemanticsLabelsAPI:class"]
+        )
+        {
+            token[] semantics:labels:class = ["robot"]
+
+            def "outer_link3" (
+                append apiSchemas = ["SemanticsLabelsAPI:class"]
+            )
+            {
+                token[] semantics:labels:class = ["robot"]
+            }
+        }
+    }
+
+    over "gripper_l_outer_link4" (
+        append apiSchemas = ["SemanticsLabelsAPI:class"]
+    )
+    {
+        token[] semantics:labels:class = ["robot"]
+
+        def "visuals" (
+            append apiSchemas = ["SemanticsLabelsAPI:class"]
+        )
+        {
+            token[] semantics:labels:class = ["robot"]
+
+            def "outer_link4" (
+                append apiSchemas = ["SemanticsLabelsAPI:class"]
+            )
+            {
+                token[] semantics:labels:class = ["robot"]
+            }
+        }
+    }
+
+    over "gripper_l_outer_link2" (
+        append apiSchemas = ["SemanticsLabelsAPI:class"]
+    )
+    {
+        token[] semantics:labels:class = ["robot"]
+
+        def "visuals" (
+            append apiSchemas = ["SemanticsLabelsAPI:class"]
+        )
+        {
+            token[] semantics:labels:class = ["robot"]
+
+            def "outer_link2" (
+                append apiSchemas = ["SemanticsLabelsAPI:class"]
+            )
+            {
+                token[] semantics:labels:class = ["robot"]
+            }
+        }
+    }
+
+    over "gripper_l_center_link" (
+        append apiSchemas = ["SemanticsLabelsAPI:class"]
+    )
+    {
+        token[] semantics:labels:class = ["robot"]
+
+        def "visuals" (
+            append apiSchemas = ["SemanticsLabelsAPI:class"]
+        )
+        {
+            token[] semantics:labels:class = ["robot"]
+        }
+
+        def "collisions" (
+            append apiSchemas = ["SemanticsLabelsAPI:class"]
+        )
+        {
+            token[] semantics:labels:class = ["robot"]
+        }
+    }
+
+    over "arm_r_link1" (
+        append apiSchemas = ["SemanticsLabelsAPI:class"]
+    )
+    {
+        token[] semantics:labels:class = ["robot"]
+
+        def "visuals" (
+            append apiSchemas = ["SemanticsLabelsAPI:class"]
+        )
+        {
+            token[] semantics:labels:class = ["robot"]
+
+            def "default_visual" (
+                append apiSchemas = ["SemanticsLabelsAPI:class"]
+            )
+            {
+                token[] semantics:labels:class = ["robot"]
+            }
+        }
+
+        def "collisions" (
+            append apiSchemas = ["SemanticsLabelsAPI:class"]
+        )
+        {
+            token[] semantics:labels:class = ["robot"]
+
+            def "arm_r_link1_convex_0" (
+                append apiSchemas = ["SemanticsLabelsAPI:class"]
+            )
+            {
+                token[] semantics:labels:class = ["robot"]
+            }
+        }
+    }
+
+    over "arm_r_link2" (
+        append apiSchemas = ["SemanticsLabelsAPI:class"]
+    )
+    {
+        token[] semantics:labels:class = ["robot"]
+
+        def "visuals" (
+            append apiSchemas = ["SemanticsLabelsAPI:class"]
+        )
+        {
+            token[] semantics:labels:class = ["robot"]
+
+            def "default_visual" (
+                append apiSchemas = ["SemanticsLabelsAPI:class"]
+            )
+            {
+                token[] semantics:labels:class = ["robot"]
+            }
+        }
+
+        def "collisions" (
+            append apiSchemas = ["SemanticsLabelsAPI:class"]
+        )
+        {
+            token[] semantics:labels:class = ["robot"]
+
+            def "arm_r_link2_convex_0" (
+                append apiSchemas = ["SemanticsLabelsAPI:class"]
+            )
+            {
+                token[] semantics:labels:class = ["robot"]
+            }
+        }
+    }
+
+    over "arm_r_link3" (
+        append apiSchemas = ["SemanticsLabelsAPI:class"]
+    )
+    {
+        token[] semantics:labels:class = ["robot"]
+
+        def "visuals" (
+            append apiSchemas = ["SemanticsLabelsAPI:class"]
+        )
+        {
+            token[] semantics:labels:class = ["robot"]
+
+            def "default_visual" (
+                append apiSchemas = ["SemanticsLabelsAPI:class"]
+            )
+            {
+                token[] semantics:labels:class = ["robot"]
+            }
+        }
+
+        def "collisions" (
+            append apiSchemas = ["SemanticsLabelsAPI:class"]
+        )
+        {
+            token[] semantics:labels:class = ["robot"]
+
+            def "arm_r_link3_convex_0" (
+                append apiSchemas = ["SemanticsLabelsAPI:class"]
+            )
+            {
+                token[] semantics:labels:class = ["robot"]
+            }
+        }
+    }
+
+    over "arm_r_link4" (
+        append apiSchemas = ["SemanticsLabelsAPI:class"]
+    )
+    {
+        token[] semantics:labels:class = ["robot"]
+
+        def "visuals" (
+            append apiSchemas = ["SemanticsLabelsAPI:class"]
+        )
+        {
+            token[] semantics:labels:class = ["robot"]
+
+            def "default_visual" (
+                append apiSchemas = ["SemanticsLabelsAPI:class"]
+            )
+            {
+                token[] semantics:labels:class = ["robot"]
+            }
+        }
+
+        def "collisions" (
+            append apiSchemas = ["SemanticsLabelsAPI:class"]
+        )
+        {
+            token[] semantics:labels:class = ["robot"]
+
+            def "arm_r_link4_convex_0" (
+                append apiSchemas = ["SemanticsLabelsAPI:class"]
+            )
+            {
+                token[] semantics:labels:class = ["robot"]
+            }
+        }
+    }
+
+    over "arm_r_link5" (
+        append apiSchemas = ["SemanticsLabelsAPI:class"]
+    )
+    {
+        token[] semantics:labels:class = ["robot"]
+
+        def "visuals" (
+            append apiSchemas = ["SemanticsLabelsAPI:class"]
+        )
+        {
+            token[] semantics:labels:class = ["robot"]
+
+            def "default_visual" (
+                append apiSchemas = ["SemanticsLabelsAPI:class"]
+            )
+            {
+                token[] semantics:labels:class = ["robot"]
+            }
+        }
+
+        def "collisions" (
+            append apiSchemas = ["SemanticsLabelsAPI:class"]
+        )
+        {
+            token[] semantics:labels:class = ["robot"]
+
+            def "arm_r_link5_convex_0" (
+                append apiSchemas = ["SemanticsLabelsAPI:class"]
+            )
+            {
+                token[] semantics:labels:class = ["robot"]
+            }
+        }
+    }
+
+    over "arm_r_link6" (
+        append apiSchemas = ["SemanticsLabelsAPI:class"]
+    )
+    {
+        token[] semantics:labels:class = ["robot"]
+
+        def "visuals" (
+            append apiSchemas = ["SemanticsLabelsAPI:class"]
+        )
+        {
+            token[] semantics:labels:class = ["robot"]
+
+            def "default_visual" (
+                append apiSchemas = ["SemanticsLabelsAPI:class"]
+            )
+            {
+                token[] semantics:labels:class = ["robot"]
+            }
+        }
+
+        def "collisions" (
+            append apiSchemas = ["SemanticsLabelsAPI:class"]
+        )
+        {
+            token[] semantics:labels:class = ["robot"]
+
+            def "arm_r_link6_convex_0" (
+                append apiSchemas = ["SemanticsLabelsAPI:class"]
+            )
+            {
+                token[] semantics:labels:class = ["robot"]
+            }
+        }
+    }
+
+    over "arm_r_link7" (
+        append apiSchemas = ["SemanticsLabelsAPI:class"]
+    )
+    {
+        token[] semantics:labels:class = ["robot"]
+
+        def "visuals" (
+            append apiSchemas = ["SemanticsLabelsAPI:class"]
+        )
+        {
+            token[] semantics:labels:class = ["robot"]
+
+            def "default_visual" (
+                append apiSchemas = ["SemanticsLabelsAPI:class"]
+            )
+            {
+                token[] semantics:labels:class = ["robot"]
+            }
+        }
+
+        def "collisions" (
+            append apiSchemas = ["SemanticsLabelsAPI:class"]
+        )
+        {
+            token[] semantics:labels:class = ["robot"]
+
+            def "arm_r_link7_convex_0" (
+                append apiSchemas = ["SemanticsLabelsAPI:class"]
+            )
+            {
+                token[] semantics:labels:class = ["robot"]
+            }
+        }
+    }
+
+    over "arm_r_end_link" (
+        append apiSchemas = ["SemanticsLabelsAPI:class"]
+    )
+    {
+        token[] semantics:labels:class = ["robot"]
+
+        def "visuals" (
+            append apiSchemas = ["SemanticsLabelsAPI:class"]
+        )
+        {
+            token[] semantics:labels:class = ["robot"]
+        }
+
+        def "collisions" (
+            append apiSchemas = ["SemanticsLabelsAPI:class"]
+        )
+        {
+            token[] semantics:labels:class = ["robot"]
+        }
+    }
+
+    over "gripper_r_base_link" (
+        append apiSchemas = ["SemanticsLabelsAPI:class"]
+    )
+    {
+        token[] semantics:labels:class = ["robot"]
+
+        def "visuals" (
+            append apiSchemas = ["SemanticsLabelsAPI:class"]
+        )
+        {
+            token[] semantics:labels:class = ["robot"]
+
+            def "gripper_base_link" (
+                append apiSchemas = ["SemanticsLabelsAPI:class"]
+            )
+            {
+                token[] semantics:labels:class = ["robot"]
+            }
+        }
+
+        def "collisions" (
+            append apiSchemas = ["SemanticsLabelsAPI:class"]
+        )
+        {
+            token[] semantics:labels:class = ["robot"]
+        }
+
+        def "Cam_R" (
+            append apiSchemas = ["SemanticsLabelsAPI:class"]
+        )
+        {
+            token[] semantics:labels:class = ["robot"]
+
+            def "Cam" (
+                append apiSchemas = ["SemanticsLabelsAPI:class"]
+            )
+            {
+                token[] semantics:labels:class = ["robot"]
+            }
+        }
+    }
+
+    over "gripper_r_inner_link1" (
+        append apiSchemas = ["SemanticsLabelsAPI:class"]
+    )
+    {
+        token[] semantics:labels:class = ["robot"]
+
+        def "visuals" (
+            append apiSchemas = ["SemanticsLabelsAPI:class"]
+        )
+        {
+            token[] semantics:labels:class = ["robot"]
+
+            def "inner_link1" (
+                append apiSchemas = ["SemanticsLabelsAPI:class"]
+            )
+            {
+                token[] semantics:labels:class = ["robot"]
+            }
+        }
+    }
+
+    over "gripper_r_inner_link3" (
+        append apiSchemas = ["SemanticsLabelsAPI:class"]
+    )
+    {
+        token[] semantics:labels:class = ["robot"]
+
+        def "visuals" (
+            append apiSchemas = ["SemanticsLabelsAPI:class"]
+        )
+        {
+            token[] semantics:labels:class = ["robot"]
+
+            def "inner_link3" (
+                append apiSchemas = ["SemanticsLabelsAPI:class"]
+            )
+            {
+                token[] semantics:labels:class = ["robot"]
+            }
+        }
+    }
+
+    over "gripper_r_inner_link4" (
+        append apiSchemas = ["SemanticsLabelsAPI:class"]
+    )
+    {
+        token[] semantics:labels:class = ["robot"]
+
+        def "visuals" (
+            append apiSchemas = ["SemanticsLabelsAPI:class"]
+        )
+        {
+            token[] semantics:labels:class = ["robot"]
+
+            def "inner_link4" (
+                append apiSchemas = ["SemanticsLabelsAPI:class"]
+            )
+            {
+                token[] semantics:labels:class = ["robot"]
+            }
+        }
+    }
+
+    over "gripper_r_inner_link2" (
+        append apiSchemas = ["SemanticsLabelsAPI:class"]
+    )
+    {
+        token[] semantics:labels:class = ["robot"]
+
+        def "visuals" (
+            append apiSchemas = ["SemanticsLabelsAPI:class"]
+        )
+        {
+            token[] semantics:labels:class = ["robot"]
+
+            def "inner_link2" (
+                append apiSchemas = ["SemanticsLabelsAPI:class"]
+            )
+            {
+                token[] semantics:labels:class = ["robot"]
+            }
+        }
+    }
+
+    over "gripper_r_outer_link1" (
+        append apiSchemas = ["SemanticsLabelsAPI:class"]
+    )
+    {
+        token[] semantics:labels:class = ["robot"]
+
+        def "visuals" (
+            append apiSchemas = ["SemanticsLabelsAPI:class"]
+        )
+        {
+            token[] semantics:labels:class = ["robot"]
+
+            def "outer_link1" (
+                append apiSchemas = ["SemanticsLabelsAPI:class"]
+            )
+            {
+                token[] semantics:labels:class = ["robot"]
+            }
+        }
+    }
+
+    over "gripper_r_outer_link3" (
+        append apiSchemas = ["SemanticsLabelsAPI:class"]
+    )
+    {
+        token[] semantics:labels:class = ["robot"]
+
+        def "visuals" (
+            append apiSchemas = ["SemanticsLabelsAPI:class"]
+        )
+        {
+            token[] semantics:labels:class = ["robot"]
+
+            def "outer_link3" (
+                append apiSchemas = ["SemanticsLabelsAPI:class"]
+            )
+            {
+                token[] semantics:labels:class = ["robot"]
+            }
+        }
+    }
+
+    over "gripper_r_outer_link4" (
+        append apiSchemas = ["SemanticsLabelsAPI:class"]
+    )
+    {
+        token[] semantics:labels:class = ["robot"]
+
+        def "visuals" (
+            append apiSchemas = ["SemanticsLabelsAPI:class"]
+        )
+        {
+            token[] semantics:labels:class = ["robot"]
+
+            def "outer_link4" (
+                append apiSchemas = ["SemanticsLabelsAPI:class"]
+            )
+            {
+                token[] semantics:labels:class = ["robot"]
+            }
+        }
+    }
+
+    over "gripper_r_outer_link2" (
+        append apiSchemas = ["SemanticsLabelsAPI:class"]
+    )
+    {
+        token[] semantics:labels:class = ["robot"]
+
+        def "visuals" (
+            append apiSchemas = ["SemanticsLabelsAPI:class"]
+        )
+        {
+            token[] semantics:labels:class = ["robot"]
+
+            def "outer_link2" (
+                append apiSchemas = ["SemanticsLabelsAPI:class"]
+            )
+            {
+                token[] semantics:labels:class = ["robot"]
+            }
+        }
+    }
+
+    over "gripper_r_center_link" (
+        append apiSchemas = ["SemanticsLabelsAPI:class"]
+    )
+    {
+        token[] semantics:labels:class = ["robot"]
+
+        def "visuals" (
+            append apiSchemas = ["SemanticsLabelsAPI:class"]
+        )
+        {
+            token[] semantics:labels:class = ["robot"]
+        }
+
+        def "collisions" (
+            append apiSchemas = ["SemanticsLabelsAPI:class"]
+        )
+        {
+            token[] semantics:labels:class = ["robot"]
+        }
+    }
+
+    over "chassis_link" (
+        append apiSchemas = ["SemanticsLabelsAPI:class"]
+    )
+    {
+        token[] semantics:labels:class = ["robot"]
+
+        def "visuals" (
+            append apiSchemas = ["SemanticsLabelsAPI:class"]
+        )
+        {
+            token[] semantics:labels:class = ["robot"]
+        }
+
+        def "collisions" (
+            append apiSchemas = ["SemanticsLabelsAPI:class"]
+        )
+        {
+            token[] semantics:labels:class = ["robot"]
+        }
+    }
+
+    over "chassis_lwheel_front_link1" (
+        append apiSchemas = ["SemanticsLabelsAPI:class"]
+    )
+    {
+        token[] semantics:labels:class = ["robot"]
+
+        def "visuals" (
+            append apiSchemas = ["SemanticsLabelsAPI:class"]
+        )
+        {
+            token[] semantics:labels:class = ["robot"]
+
+            def "chassis_lwheel_front_link1" (
+                append apiSchemas = ["SemanticsLabelsAPI:class"]
+            )
+            {
+                token[] semantics:labels:class = ["robot"]
+            }
+        }
+
+        def "collisions" (
+            append apiSchemas = ["SemanticsLabelsAPI:class"]
+        )
+        {
+            token[] semantics:labels:class = ["robot"]
+        }
+    }
+
+    over "chassis_lwheel_front_link2" (
+        append apiSchemas = ["SemanticsLabelsAPI:class"]
+    )
+    {
+        token[] semantics:labels:class = ["robot"]
+
+        def "visuals" (
+            append apiSchemas = ["SemanticsLabelsAPI:class"]
+        )
+        {
+            token[] semantics:labels:class = ["robot"]
+
+            def "chassis_lwheel_front_link2" (
+                append apiSchemas = ["SemanticsLabelsAPI:class"]
+            )
+            {
+                token[] semantics:labels:class = ["robot"]
+            }
+        }
+
+        def "collisions" (
+            append apiSchemas = ["SemanticsLabelsAPI:class"]
+        )
+        {
+            token[] semantics:labels:class = ["robot"]
+        }
+    }
+
+    over "chassis_lwheel_rear_link1" (
+        append apiSchemas = ["SemanticsLabelsAPI:class"]
+    )
+    {
+        token[] semantics:labels:class = ["robot"]
+
+        def "visuals" (
+            append apiSchemas = ["SemanticsLabelsAPI:class"]
+        )
+        {
+            token[] semantics:labels:class = ["robot"]
+
+            def "chassis_lwheel_rear_link1" (
+                append apiSchemas = ["SemanticsLabelsAPI:class"]
+            )
+            {
+                token[] semantics:labels:class = ["robot"]
+            }
+        }
+
+        def "collisions" (
+            append apiSchemas = ["SemanticsLabelsAPI:class"]
+        )
+        {
+            token[] semantics:labels:class = ["robot"]
+        }
+    }
+
+    over "chassis_lwheel_rear_link2" (
+        append apiSchemas = ["SemanticsLabelsAPI:class"]
+    )
+    {
+        token[] semantics:labels:class = ["robot"]
+
+        def "visuals" (
+            append apiSchemas = ["SemanticsLabelsAPI:class"]
+        )
+        {
+            token[] semantics:labels:class = ["robot"]
+
+            def "chassis_lwheel_rear_link2" (
+                append apiSchemas = ["SemanticsLabelsAPI:class"]
+            )
+            {
+                token[] semantics:labels:class = ["robot"]
+            }
+        }
+
+        def "collisions" (
+            append apiSchemas = ["SemanticsLabelsAPI:class"]
+        )
+        {
+            token[] semantics:labels:class = ["robot"]
+        }
+    }
+
+    over "chassis_rwheel_front_link1" (
+        append apiSchemas = ["SemanticsLabelsAPI:class"]
+    )
+    {
+        token[] semantics:labels:class = ["robot"]
+
+        def "visuals" (
+            append apiSchemas = ["SemanticsLabelsAPI:class"]
+        )
+        {
+            token[] semantics:labels:class = ["robot"]
+
+            def "chassis_rwheel_front_link1" (
+                append apiSchemas = ["SemanticsLabelsAPI:class"]
+            )
+            {
+                token[] semantics:labels:class = ["robot"]
+            }
+        }
+
+        def "collisions" (
+            append apiSchemas = ["SemanticsLabelsAPI:class"]
+        )
+        {
+            token[] semantics:labels:class = ["robot"]
+        }
+    }
+
+    over "chassis_rwheel_front_link2" (
+        append apiSchemas = ["SemanticsLabelsAPI:class"]
+    )
+    {
+        token[] semantics:labels:class = ["robot"]
+
+        def "visuals" (
+            append apiSchemas = ["SemanticsLabelsAPI:class"]
+        )
+        {
+            token[] semantics:labels:class = ["robot"]
+
+            def "chassis_rwheel_front_link2" (
+                append apiSchemas = ["SemanticsLabelsAPI:class"]
+            )
+            {
+                token[] semantics:labels:class = ["robot"]
+            }
+        }
+
+        def "collisions" (
+            append apiSchemas = ["SemanticsLabelsAPI:class"]
+        )
+        {
+            token[] semantics:labels:class = ["robot"]
+        }
+    }
+
+    over "chassis_rwheel_rear_link1" (
+        append apiSchemas = ["SemanticsLabelsAPI:class"]
+    )
+    {
+        token[] semantics:labels:class = ["robot"]
+
+        def "visuals" (
+            append apiSchemas = ["SemanticsLabelsAPI:class"]
+        )
+        {
+            token[] semantics:labels:class = ["robot"]
+
+            def "chassis_rwheel_rear_link1" (
+                append apiSchemas = ["SemanticsLabelsAPI:class"]
+            )
+            {
+                token[] semantics:labels:class = ["robot"]
+            }
+        }
+
+        def "collisions" (
+            append apiSchemas = ["SemanticsLabelsAPI:class"]
+        )
+        {
+            token[] semantics:labels:class = ["robot"]
+        }
+    }
+
+    over "chassis_rwheel_rear_link2" (
+        append apiSchemas = ["SemanticsLabelsAPI:class"]
+    )
+    {
+        token[] semantics:labels:class = ["robot"]
+
+        def "visuals" (
+            append apiSchemas = ["SemanticsLabelsAPI:class"]
+        )
+        {
+            token[] semantics:labels:class = ["robot"]
+
+            def "chassis_rwheel_rear_link2" (
+                append apiSchemas = ["SemanticsLabelsAPI:class"]
+            )
+            {
+                token[] semantics:labels:class = ["robot"]
+            }
+        }
+
+        def "collisions" (
+            append apiSchemas = ["SemanticsLabelsAPI:class"]
+        )
+        {
+            token[] semantics:labels:class = ["robot"]
+        }
+    }
+
+    over "joints"
+    {
+        over "idx01_body_joint1"
+        {
+            float state:angular:physics:position = 0
+            float state:angular:physics:velocity = 0
+        }
+
+        over "idx02_body_joint2"
+        {
+            float state:angular:physics:position = 0
+            float state:angular:physics:velocity = 0
+        }
+
+        over "idx111_chassis_lwheel_front_joint1"
+        {
+            float state:angular:physics:position = 0
+            float state:angular:physics:velocity = 0
+        }
+
+        over "idx121_chassis_lwheel_rear_joint1"
+        {
+            float state:angular:physics:position = 0
+            float state:angular:physics:velocity = 0
+        }
+
+        over "idx131_chassis_rwheel_front_joint1"
+        {
+            float state:angular:physics:position = 0
+            float state:angular:physics:velocity = 0
+        }
+
+        over "idx141_chassis_rwheel_rear_joint1"
+        {
+            float state:angular:physics:position = 0
+            float state:angular:physics:velocity = 0
+        }
+
+        over "idx03_body_joint3"
+        {
+            float state:angular:physics:position = 0
+            float state:angular:physics:velocity = 0
+        }
+
+        over "idx04_body_joint4"
+        {
+            float state:angular:physics:position = 0
+            float state:angular:physics:velocity = 0
+        }
+
+        over "idx05_body_joint5"
+        {
+            float state:angular:physics:position = 0
+            float state:angular:physics:velocity = 0
+        }
+
+        over "idx11_head_joint1"
+        {
+            float state:angular:physics:position = 0
+            float state:angular:physics:velocity = 0
+        }
+
+        over "idx12_head_joint2"
+        {
+            float state:angular:physics:position = 0
+            float state:angular:physics:velocity = 0
+        }
+
+        over "idx21_arm_l_joint1"
+        {
+            float state:angular:physics:position = 0
+            float state:angular:physics:velocity = 0
+        }
+
+        over "idx61_arm_r_joint1"
+        {
+            float state:angular:physics:position = 0
+            float state:angular:physics:velocity = 0
+        }
+
+        over "idx13_head_joint3"
+        {
+            float state:angular:physics:position = 0
+            float state:angular:physics:velocity = 0
+        }
+
+        over "idx22_arm_l_joint2"
+        {
+            float state:angular:physics:position = 0
+            float state:angular:physics:velocity = 0
+        }
+
+        over "idx62_arm_r_joint2"
+        {
+            float state:angular:physics:position = 0
+            float state:angular:physics:velocity = 0
+        }
+
+        over "idx23_arm_l_joint3"
+        {
+            float state:angular:physics:position = 0
+            float state:angular:physics:velocity = 0
+        }
+
+        over "idx63_arm_r_joint3"
+        {
+            float state:angular:physics:position = 0
+            float state:angular:physics:velocity = 0
+        }
+
+        over "idx24_arm_l_joint4"
+        {
+            float state:angular:physics:position = 0
+            float state:angular:physics:velocity = 0
+        }
+
+        over "idx64_arm_r_joint4"
+        {
+            float state:angular:physics:position = 0
+            float state:angular:physics:velocity = 0
+        }
+
+        over "idx25_arm_l_joint5"
+        {
+            float state:angular:physics:position = 0
+            float state:angular:physics:velocity = 0
+        }
+
+        over "idx65_arm_r_joint5"
+        {
+            float state:angular:physics:position = 0
+            float state:angular:physics:velocity = 0
+        }
+
+        over "idx26_arm_l_joint6"
+        {
+            float state:angular:physics:position = 0
+            float state:angular:physics:velocity = 0
+        }
+
+        over "idx66_arm_r_joint6"
+        {
+            float state:angular:physics:position = 0
+            float state:angular:physics:velocity = 0
+        }
+
+        over "idx27_arm_l_joint7"
+        {
+            float state:angular:physics:position = 0
+            float state:angular:physics:velocity = 0
+        }
+
+        over "idx67_arm_r_joint7"
+        {
+            float state:angular:physics:position = 0
+            float state:angular:physics:velocity = 0
+        }
+
+        over "idx31_gripper_l_inner_joint1"
+        {
+            float state:angular:physics:position = 0
+            float state:angular:physics:velocity = 0
+        }
+
+        over "idx41_gripper_l_outer_joint1"
+        {
+            float state:angular:physics:position = 0
+            float state:angular:physics:velocity = 0
+        }
+
+        over "idx71_gripper_r_inner_joint1"
+        {
+            float state:angular:physics:position = 0
+            float state:angular:physics:velocity = 0
+        }
+
+        over "idx81_gripper_r_outer_joint1"
+        {
+            float state:angular:physics:position = 0
+            float state:angular:physics:velocity = 0
+        }
+
+        over "idx32_gripper_l_inner_joint3"
+        {
+            float state:angular:physics:position = 0
+            float state:angular:physics:velocity = 0
+        }
+
+        over "idx42_gripper_l_outer_joint3"
+        {
+            float state:angular:physics:position = 0
+            float state:angular:physics:velocity = 0
+        }
+
+        over "idx72_gripper_r_inner_joint3"
+        {
+            float state:angular:physics:position = 0
+            float state:angular:physics:velocity = 0
+        }
+
+        over "idx82_gripper_r_outer_joint3"
+        {
+            float state:angular:physics:position = 0
+            float state:angular:physics:velocity = 0
+        }
+
+        over "idx33_gripper_l_inner_joint4"
+        {
+            float state:angular:physics:position = 0
+            float state:angular:physics:velocity = 0
+        }
+
+        over "idx43_gripper_l_outer_joint4"
+        {
+            float state:angular:physics:position = 0
+            float state:angular:physics:velocity = 0
+        }
+
+        over "idx73_gripper_r_inner_joint4"
+        {
+            float state:angular:physics:position = 0
+            float state:angular:physics:velocity = 0
+        }
+
+        over "idx83_gripper_r_outer_joint4"
+        {
+            float state:angular:physics:position = 0
+            float state:angular:physics:velocity = 0
+        }
+
+        over "idx39_gripper_l_inner_joint0"
+        {
+            float state:angular:physics:position = 0
+            float state:angular:physics:velocity = 0
+        }
+
+        over "idx49_gripper_l_outer_joint0"
+        {
+            float state:angular:physics:position = 0
+            float state:angular:physics:velocity = 0
+        }
+
+        over "idx79_gripper_r_inner_joint0"
+        {
+            float state:angular:physics:position = 0
+            float state:angular:physics:velocity = 0
+        }
+
+        over "idx89_gripper_r_outer_joint0"
+        {
+            float state:angular:physics:position = 0
+            float state:angular:physics:velocity = 0
+        }
+    }
+}
+
+def Xform "World" (
+    prepend references = @./source/geniesim/assets/background/warehouse/warehouse_box_to_conveyor/background.usda@
+)
+{
+    over "background"
+    {
+        over "benchmark_material_tray_000"
+        {
+            over "entity"
+            {
+            }
+        }
+
+        over "benchmark_table_021_02" (
+            active = false
+        )
+        {
+            over "entity"
+            {
+                over "body"
+                {
+                    over "visual" (
+                        active = false
+                    )
+                    {
+                    }
+                }
+            }
+        }
+
+        over "benchmark_table_021_01" (
+            active = false
+        )
+        {
+        }
+    }
+
+    over "light"
+    {
+        over "DomeLight"
+        {
+            float inputs:colorTemperature = 8000
+            bool inputs:enableColorTemperature = 1
+            float inputs:intensity = 6000
+        }
+    }
+}
+
+def Scope "Replicator"
+{
+    def OmniGraph "SDGPipeline"
+    {
+        token evaluationMode = "Automatic"
+        token evaluator:type = "execution"
+        token fabricCacheBacking = "StageWithoutHistory"
+        int2 fileFormatVersion = (1, 9)
+        token pipelineStage = "pipelineStageSimulation"
+
+        def OmniGraphNode "OgnGetPrims"
+        {
+            custom bool inputs:cachePrims = 1
+            custom uint inputs:execIn (
+                customData = {
+                    bool isExecution = 1
+                }
+            )
+            prepend uint inputs:execIn.connect = </Replicator/SDGPipeline/OnImpulseEvent.outputs:execOut>
+            custom bool inputs:ignoreCase = 1
+            custom string inputs:pathMatch
+            custom string inputs:pathPattern = "/genie"
+            custom string inputs:pathPatternExclusion
+            custom token[] inputs:primTypes = ["Xform"]
+            custom token[] inputs:primTypesExclusion
+            custom token[] inputs:semantics
+            custom token[] inputs:semanticsExclusion
+            token node:type = "omni.replicator.core.OgnGetPrims"
+            int node:typeVersion = 1
+            custom uint outputs:execOut (
+                customData = {
+                    bool isExecution = 1
+                }
+            )
+            custom rel outputs:prims (
+                customData = {
+                    dictionary omni = {
+                        dictionary graph = {
+                            string relType = "target"
+                        }
+                    }
+                }
+            )
+        }
+
+        def OmniGraphNode "OnImpulseEvent"
+        {
+            custom bool inputs:onlyPlayback = 0
+            token node:type = "omni.graph.action.OnImpulseEvent"
+            int node:typeVersion = 3
+            custom uint outputs:execOut (
+                customData = {
+                    bool isExecution = 1
+                }
+            )
+            custom bool state:enableImpulse = 1
+        }
+
+        def OmniGraphNode "OgnWriteSemantics"
+        {
+            custom uint inputs:execIn (
+                customData = {
+                    bool isExecution = 1
+                }
+            )
+            delete uint inputs:execIn.connect = </Replicator/SDGPipeline/OgnGetPrims.outputs:execOut>
+            prepend uint inputs:execIn.connect = </Replicator/SDGPipeline/OgnGetPrims.outputs:execOut>
+            custom token inputs:mode = "add" (
+                allowedTokens = ["add", "replace", "clear"]
+            )
+            custom rel inputs:prims (
+                customData = {
+                    dictionary omni = {
+                        dictionary graph = {
+                            string relType = "target"
+                        }
+                    }
+                }
+            )
+            prepend rel inputs:prims = </Replicator/SDGPipeline/OgnGetPrims.outputs:prims>
+            custom token[] inputs:semantics
+            custom string inputs:semantics_values = "{'class': ['robot']}"
+            token node:type = "omni.replicator.core.OgnWriteSemantics"
+            int node:typeVersion = 3
+            custom uint outputs:execOut (
+                customData = {
+                    bool isExecution = 1
+                }
+            )
+        }
+    }
+}
+

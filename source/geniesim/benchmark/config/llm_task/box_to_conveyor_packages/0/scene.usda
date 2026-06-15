@@ -1,0 +1,190 @@
+#usda 1.0
+(
+    customLayerData = {
+        dictionary cameraSettings = {
+            dictionary Front = {
+                double3 position = (5, 0, 0)
+                double radius = 5
+            }
+            dictionary Perspective = {
+                double3 position = (2.35, 1.65, 2.95)
+                double3 target = (0.38, 0.78, 0.9)
+            }
+            dictionary Right = {
+                double3 position = (0, -5, 0)
+                double radius = 5
+            }
+            dictionary Top = {
+                double3 position = (0, 0, 5)
+                double radius = 5
+            }
+            string boundCamera = "/OmniverseKit_Persp"
+        }
+        dictionary omni_layer = {
+            string authoring_layer = "./scene.usda"
+        }
+        dictionary renderSettings = {
+        }
+    }
+    defaultPrim = "World"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def "World"
+{
+    def "Objects"
+    {
+        def Xform "front_package_cart" (
+            prepend payload = @../../../../../assets/objects/benchmark/storage_bin/benchmark_storage_bin_000/Aligned.usda@
+        )
+        {
+            bool physics:rigidBodyEnabled = 0
+            quatf xformOp:orient = (0.70710677, 0, 0, 0.70710677)
+            float3 xformOp:scale = (2.15, 1.65, 1.15)
+            double3 xformOp:translate = (0.35, 0.86, 0.837)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            over "entity"
+            {
+                bool physics:rigidBodyEnabled = 0
+            }
+        }
+
+        def Xform "right_side_conveyor" (
+            prepend payload = @../../../../../assets/objects/benchmark/conveyor_belt/benchmark_conveyor_belt_001/Aligned.usda@
+        )
+        {
+            bool physics:rigidBodyEnabled = 0
+            quatf xformOp:orient = (1, 0, 0, 0)
+            float3 xformOp:scale = (0.85, 0.85, 0.85)
+            double3 xformOp:translate = (1.1, 0.86, 0.4280000030994414)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+            over "entity"
+            {
+                bool physics:rigidBodyEnabled = 0
+            }
+        }
+
+        def Xform "parcel_target" (
+            prepend payload = @../../../../../assets/objects/genie/clothing/bagged_clothing_01/Aligned.usda@
+        )
+        {
+            quatf xformOp:orient = (0.70710677, 0, 0, 0.70710677)
+            float3 xformOp:scale = (1.05, 1.05, 1.05)
+            double3 xformOp:translate = (0.29, 0.78, 1.097)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        }
+
+        def Xform "parcel_white" (
+            prepend payload = @../../../../../assets/objects/genie/clothing/bagged_clothing_05/Aligned.usda@
+        )
+        {
+            quatf xformOp:orient = (0.6532815, 0.27059805, 0.27059805, 0.6532815)
+            float3 xformOp:scale = (1, 1, 1)
+            double3 xformOp:translate = (0.48, 0.82, 1.087)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        }
+
+        def Xform "parcel_red" (
+            prepend payload = @../../../../../assets/objects/genie/clothing/bagged_clothing_08/Aligned.usda@
+        )
+        {
+            quatf xformOp:orient = (0.5, 0.5, -0.5, 0.5)
+            float3 xformOp:scale = (1, 1, 1)
+            double3 xformOp:translate = (0.13, 0.86, 1.077)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        }
+
+        def Xform "parcel_brown_large_1" (
+            prepend payload = @../../../../../assets/objects/genie/clothing/bagged_clothing_12/Aligned.usda@
+        )
+        {
+            quatf xformOp:orient = (0.659, 0, 0, 0.752)
+            float3 xformOp:scale = (1.08, 1.08, 1.08)
+            double3 xformOp:translate = (0.6, 0.96, 1.097)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        }
+
+        def Xform "parcel_brown_large_2" (
+            prepend payload = @../../../../../assets/objects/genie/clothing/bagged_clothing_20/Aligned.usda@
+        )
+        {
+            quatf xformOp:orient = (0.612, 0, 0, 0.791)
+            float3 xformOp:scale = (1.05, 1.05, 1.05)
+            double3 xformOp:translate = (-0.01, 0.98, 1.107)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        }
+
+        def Xform "parcel_label_small" (
+            prepend payload = @../../../../../assets/objects/benchmark/disposable_paper_cup_packaging_bag/benchmark_disposable_paper_cup_packaging_bag_000/Aligned.usda@
+        )
+        {
+            quatf xformOp:orient = (0.71617, 0.27116686, -0.6361627, -0.09415995)
+            float3 xformOp:scale = (0.68, 0.68, 0.68)
+            double3 xformOp:translate = (0.19, 1.03, 1.147)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        }
+
+        def Xform "parcel_side_left" (
+            prepend payload = @../../../../../assets/objects/benchmark/disposable_paper_cup_packaging_bag/benchmark_disposable_paper_cup_packaging_bag_001/Aligned.usda@
+        )
+        {
+            quatf xformOp:orient = (0.5, -0.5, 0.5, 0.5)
+            float3 xformOp:scale = (0.62, 0.62, 0.62)
+            double3 xformOp:translate = (-0.11, 0.72, 1.087)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        }
+
+        def Xform "parcel_side_right" (
+            prepend payload = @../../../../../assets/objects/genie/clothing/bagged_clothing_15/Aligned.usda@
+        )
+        {
+            quatf xformOp:orient = (0.5, 0.5, 0.5, 0.5)
+            float3 xformOp:scale = (1, 1, 1)
+            double3 xformOp:translate = (0.69, 0.72, 1.087)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        }
+
+        def Xform "parcel_soft_back" (
+            prepend payload = @../../../../../assets/objects/genie/clothing/bagged_clothing_22/Aligned.usda@
+        )
+        {
+            quatf xformOp:orient = (0.70710677, 0, 0, 0.70710677)
+            float3 xformOp:scale = (1, 1, 1)
+            double3 xformOp:translate = (0.36, 1.08, 1.125)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        }
+
+        def Xform "parcel_soft_front" (
+            prepend payload = @../../../../../assets/objects/genie/clothing/bagged_clothing_25/Aligned.usda@
+        )
+        {
+            quatf xformOp:orient = (0.6532815, -0.27059805, 0.27059805, 0.6532815)
+            float3 xformOp:scale = (0.98, 0.98, 0.98)
+            double3 xformOp:translate = (0.34, 0.64, 1.105)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        }
+
+        def Xform "parcel_soft_middle" (
+            prepend payload = @../../../../../assets/objects/genie/clothing/bagged_clothing_28/Aligned.usda@
+        )
+        {
+            quatf xformOp:orient = (0.612, 0, 0, -0.791)
+            float3 xformOp:scale = (1.02, 1.02, 1.02)
+            double3 xformOp:translate = (0.53, 1.08, 1.13)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        }
+
+        def Xform "parcel_soft_left_top" (
+            prepend payload = @../../../../../assets/objects/genie/clothing/bagged_clothing_03/Aligned.usda@
+        )
+        {
+            quatf xformOp:orient = (0.5, -0.5, 0.5, 0.5)
+            float3 xformOp:scale = (0.95, 0.95, 0.95)
+            double3 xformOp:translate = (0.08, 0.78, 1.14)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        }
+    }
+}

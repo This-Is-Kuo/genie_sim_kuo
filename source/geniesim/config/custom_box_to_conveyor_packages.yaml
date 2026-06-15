@@ -1,0 +1,10 @@
+app:
+  enable_rate_limit: true
+  enable_ros: true
+benchmark:
+  task_name: custom_box_to_conveyor_g2
+  sub_task_name: box_to_conveyor_packages
+  seed: 1
+  model_arc: pi
+  num_episode: 6
+  record: true

@@ -1312,7 +1312,7 @@ class APICore:
         self.camera_prim_list = camera_prim_list
         self.process_camera_info_list()
         self.record_topic_list = record_topic_list
-        # self.record_rosbag()
+        self.record_rosbag()
 
         if not self.enable_physics:
             self.ui_builder.my_world.stop()

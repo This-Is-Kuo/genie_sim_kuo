@@ -326,6 +326,8 @@ TASK_INFO_DICT = {
     "scoop_popcorn": {"G2_omnipicker": G2_STATES_6},
     "sorting_packages": {"G2_omnipicker": G2_STATES_4},
     "sorting_packages_continuous": {"G2_omnipicker": G2_STATES_4},
+    "box_to_conveyor_packages": {"G2_omnipicker": G2_DEFAULT_STATES},
+    "custom_box_to_conveyor_g2": {"G2_omnipicker": G2_DEFAULT_STATES},
     "chassis_at_target": {
         "G1_omnipicker": G1_DEFAULT_STATES,
         "G2_omnipicker": G2_DEFAULT_STATES,

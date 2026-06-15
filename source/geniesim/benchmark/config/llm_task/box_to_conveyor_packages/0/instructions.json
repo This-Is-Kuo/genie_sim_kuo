@@ -1,0 +1,8 @@
+{
+  "instructions": [
+    {
+      "instruction": "Use the right arm to pick the labeled express package from the large package cart in front of the robot and place it on the conveyor belt on the robot's right side."
+    }
+  ],
+  "task_id": "box_to_conveyor_packages"
+}

@@ -1,0 +1,631 @@
+{
+  "layout": {
+    "front_package_cart": {
+      "description": {
+        "semantic_name": [
+          "large package cart"
+        ],
+        "object_category": [
+          "container",
+          "cart",
+          "storage"
+        ],
+        "full_description": [
+          "A large package cart or bin resting on the tabletop in front of the robot, holding a pile of express packages."
+        ]
+      },
+      "keywords": [
+        "source",
+        "front",
+        "large_cart",
+        "package_bin"
+      ],
+      "tags": [
+        "box_to_conveyor_packages",
+        "front_package_cart"
+      ],
+      "usd": "benchmark_storage_bin_000",
+      "xyz": [
+        0.35,
+        0.86,
+        0.837
+      ],
+      "xyzw": [
+        0.70710677,
+        0.0,
+        0.0,
+        0.70710677
+      ]
+    },
+    "right_side_conveyor": {
+      "description": {
+        "semantic_name": [
+          "conveyor belt"
+        ],
+        "object_category": [
+          "industrial equipment",
+          "conveyor"
+        ],
+        "full_description": [
+          "A conveyor belt positioned on the robot's right-hand side, rotated ninety degrees so its side edge sits close to the blue package bin."
+        ]
+      },
+      "keywords": [
+        "target",
+        "right_side",
+        "side_flush_to_blue_bin",
+        "conveyor_belt"
+      ],
+      "tags": [
+        "box_to_conveyor_packages",
+        "right_side_conveyor"
+      ],
+      "usd": "benchmark_conveyor_belt_001",
+      "xyz": [
+        1.1,
+        0.86,
+        0.4280000030994414
+      ],
+      "xyzw": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "parcel_target": {
+      "description": {
+        "semantic_name": [
+          "express package"
+        ],
+        "object_category": [
+          "package",
+          "soft parcel"
+        ],
+        "full_description": [
+          "A labeled soft express parcel placed in the large package cart."
+        ]
+      },
+      "keywords": [
+        "target_package",
+        "soft_parcel",
+        "bagged_clothing",
+        "shipping_label"
+      ],
+      "tags": [
+        "box_to_conveyor_packages",
+        "front_package_cart",
+        "parcel_target"
+      ],
+      "usd": "bagged_clothing_01",
+      "xyz": [
+        0.29,
+        0.78,
+        1.097
+      ],
+      "xyzw": [
+        0.70710677,
+        0.0,
+        0.0,
+        0.70710677
+      ]
+    },
+    "parcel_white": {
+      "description": {
+        "semantic_name": [
+          "express package"
+        ],
+        "object_category": [
+          "package",
+          "soft parcel"
+        ],
+        "full_description": [
+          "A bagged clothing soft parcel used as a distractor package in the front package cart."
+        ]
+      },
+      "keywords": [
+        "distractor_package",
+        "soft_parcel",
+        "bagged_clothing"
+      ],
+      "tags": [
+        "box_to_conveyor_packages",
+        "front_package_cart",
+        "parcel_white"
+      ],
+      "usd": "bagged_clothing_05",
+      "xyz": [
+        0.48,
+        0.82,
+        1.087
+      ],
+      "xyzw": [
+        0.6532815,
+        0.27059805,
+        0.27059805,
+        0.6532815
+      ]
+    },
+    "parcel_red": {
+      "description": {
+        "semantic_name": [
+          "express package"
+        ],
+        "object_category": [
+          "package",
+          "soft parcel"
+        ],
+        "full_description": [
+          "A bagged clothing soft parcel used as a distractor package in the front package cart."
+        ]
+      },
+      "keywords": [
+        "distractor_package",
+        "soft_parcel",
+        "bagged_clothing"
+      ],
+      "tags": [
+        "box_to_conveyor_packages",
+        "front_package_cart",
+        "parcel_red"
+      ],
+      "usd": "bagged_clothing_08",
+      "xyz": [
+        0.13,
+        0.86,
+        1.077
+      ],
+      "xyzw": [
+        0.5,
+        0.5,
+        -0.5,
+        0.5
+      ]
+    },
+    "parcel_brown_large_1": {
+      "description": {
+        "semantic_name": [
+          "express package"
+        ],
+        "object_category": [
+          "package",
+          "soft parcel"
+        ],
+        "full_description": [
+          "A bagged clothing soft parcel in the front package cart."
+        ]
+      },
+      "keywords": [
+        "distractor_package",
+        "soft_parcel",
+        "bagged_clothing"
+      ],
+      "tags": [
+        "box_to_conveyor_packages",
+        "front_package_cart",
+        "parcel_brown_large_1"
+      ],
+      "usd": "bagged_clothing_12",
+      "xyz": [
+        0.6,
+        0.96,
+        1.097
+      ],
+      "xyzw": [
+        0.0,
+        0.0,
+        0.752,
+        0.659
+      ]
+    },
+    "parcel_brown_large_2": {
+      "description": {
+        "semantic_name": [
+          "express package"
+        ],
+        "object_category": [
+          "package",
+          "soft parcel"
+        ],
+        "full_description": [
+          "A second bagged clothing soft parcel in the front package cart."
+        ]
+      },
+      "keywords": [
+        "distractor_package",
+        "soft_parcel",
+        "bagged_clothing"
+      ],
+      "tags": [
+        "box_to_conveyor_packages",
+        "front_package_cart",
+        "parcel_brown_large_2"
+      ],
+      "usd": "bagged_clothing_20",
+      "xyz": [
+        -0.01,
+        0.98,
+        1.107
+      ],
+      "xyzw": [
+        0.0,
+        0.0,
+        0.791,
+        0.612
+      ]
+    },
+    "parcel_label_small": {
+      "description": {
+        "semantic_name": [
+          "express package"
+        ],
+        "object_category": [
+          "package",
+          "packaging bag"
+        ],
+        "full_description": [
+          "A small packaging bag resting on top of the pile."
+        ]
+      },
+      "keywords": [
+        "distractor_package",
+        "packaging_bag",
+        "soft_parcel"
+      ],
+      "tags": [
+        "box_to_conveyor_packages",
+        "front_package_cart",
+        "parcel_label_small"
+      ],
+      "usd": "benchmark_disposable_paper_cup_packaging_bag_000",
+      "xyz": [
+        0.19,
+        1.03,
+        1.147
+      ],
+      "xyzw": [
+        0.71617,
+        0.27116686,
+        -0.6361627,
+        -0.09415995
+      ]
+    },
+    "parcel_side_left": {
+      "description": {
+        "semantic_name": [
+          "express package"
+        ],
+        "object_category": [
+          "package",
+          "packaging bag"
+        ],
+        "full_description": [
+          "A packaging bag on the left side of the pile."
+        ]
+      },
+      "keywords": [
+        "distractor_package",
+        "left_side",
+        "packaging_bag"
+      ],
+      "tags": [
+        "box_to_conveyor_packages",
+        "front_package_cart",
+        "parcel_side_left"
+      ],
+      "usd": "benchmark_disposable_paper_cup_packaging_bag_001",
+      "xyz": [
+        -0.11,
+        0.72,
+        1.087
+      ],
+      "xyzw": [
+        0.5,
+        -0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "parcel_side_right": {
+      "description": {
+        "semantic_name": [
+          "express package"
+        ],
+        "object_category": [
+          "package",
+          "soft parcel"
+        ],
+        "full_description": [
+          "A bagged clothing soft parcel on the right side of the pile."
+        ]
+      },
+      "keywords": [
+        "distractor_package",
+        "right_side",
+        "soft_parcel",
+        "bagged_clothing"
+      ],
+      "tags": [
+        "box_to_conveyor_packages",
+        "front_package_cart",
+        "parcel_side_right"
+      ],
+      "usd": "bagged_clothing_15",
+      "xyz": [
+        0.69,
+        0.72,
+        1.087
+      ],
+      "xyzw": [
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "parcel_soft_back": {
+      "description": {
+        "semantic_name": [
+          "express package"
+        ],
+        "object_category": [
+          "package",
+          "soft parcel"
+        ],
+        "full_description": [
+          "A larger bagged clothing soft parcel near the back of the pile."
+        ]
+      },
+      "keywords": [
+        "distractor_package",
+        "soft_parcel",
+        "bagged_clothing",
+        "back"
+      ],
+      "tags": [
+        "box_to_conveyor_packages",
+        "front_package_cart",
+        "parcel_soft_back"
+      ],
+      "usd": "bagged_clothing_22",
+      "xyz": [
+        0.36,
+        1.08,
+        1.125
+      ],
+      "xyzw": [
+        0.70710677,
+        0.0,
+        0.0,
+        0.70710677
+      ]
+    },
+    "parcel_soft_front": {
+      "description": {
+        "semantic_name": [
+          "express package"
+        ],
+        "object_category": [
+          "package",
+          "soft parcel"
+        ],
+        "full_description": [
+          "A larger bagged clothing soft parcel near the front of the pile."
+        ]
+      },
+      "keywords": [
+        "distractor_package",
+        "soft_parcel",
+        "bagged_clothing",
+        "front"
+      ],
+      "tags": [
+        "box_to_conveyor_packages",
+        "front_package_cart",
+        "parcel_soft_front"
+      ],
+      "usd": "bagged_clothing_25",
+      "xyz": [
+        0.34,
+        0.64,
+        1.105
+      ],
+      "xyzw": [
+        0.6532815,
+        -0.27059805,
+        0.27059805,
+        0.6532815
+      ]
+    },
+    "parcel_soft_middle": {
+      "description": {
+        "semantic_name": [
+          "express package"
+        ],
+        "object_category": [
+          "package",
+          "soft parcel"
+        ],
+        "full_description": [
+          "A larger bagged clothing soft parcel layered across the middle of the pile."
+        ]
+      },
+      "keywords": [
+        "distractor_package",
+        "soft_parcel",
+        "bagged_clothing",
+        "middle"
+      ],
+      "tags": [
+        "box_to_conveyor_packages",
+        "front_package_cart",
+        "parcel_soft_middle"
+      ],
+      "usd": "bagged_clothing_28",
+      "xyz": [
+        0.53,
+        1.08,
+        1.13
+      ],
+      "xyzw": [
+        0.612,
+        0.0,
+        0.0,
+        -0.791
+      ]
+    },
+    "parcel_soft_left_top": {
+      "description": {
+        "semantic_name": [
+          "express package"
+        ],
+        "object_category": [
+          "package",
+          "soft parcel"
+        ],
+        "full_description": [
+          "A bagged clothing soft parcel resting on the upper-left part of the pile."
+        ]
+      },
+      "keywords": [
+        "distractor_package",
+        "soft_parcel",
+        "bagged_clothing",
+        "left_top"
+      ],
+      "tags": [
+        "box_to_conveyor_packages",
+        "front_package_cart",
+        "parcel_soft_left_top"
+      ],
+      "usd": "bagged_clothing_03",
+      "xyz": [
+        0.08,
+        0.78,
+        1.14
+      ],
+      "xyzw": [
+        0.5,
+        -0.5,
+        0.5,
+        0.5
+      ]
+    }
+  },
+  "relations": {
+    "graph": {
+      "directed": true,
+      "graph": {
+        "rankdir": "LR"
+      },
+      "links": [
+        {
+          "source": "box_to_conveyor_packages",
+          "target": "right_side_conveyor"
+        },
+        {
+          "source": "box_to_conveyor_packages",
+          "target": "front_package_cart"
+        },
+        {
+          "source": "front_package_cart",
+          "target": "parcel_target"
+        },
+        {
+          "source": "front_package_cart",
+          "target": "parcel_white"
+        },
+        {
+          "source": "front_package_cart",
+          "target": "parcel_red"
+        },
+        {
+          "source": "front_package_cart",
+          "target": "parcel_brown_large_1"
+        },
+        {
+          "source": "front_package_cart",
+          "target": "parcel_brown_large_2"
+        },
+        {
+          "source": "front_package_cart",
+          "target": "parcel_label_small"
+        },
+        {
+          "source": "front_package_cart",
+          "target": "parcel_side_left"
+        },
+        {
+          "source": "front_package_cart",
+          "target": "parcel_side_right"
+        },
+        {
+          "source": "front_package_cart",
+          "target": "parcel_soft_back"
+        },
+        {
+          "source": "front_package_cart",
+          "target": "parcel_soft_front"
+        },
+        {
+          "source": "front_package_cart",
+          "target": "parcel_soft_middle"
+        },
+        {
+          "source": "front_package_cart",
+          "target": "parcel_soft_left_top"
+        }
+      ],
+      "multigraph": false,
+      "nodes": [
+        {
+          "id": "box_to_conveyor_packages"
+        },
+        {
+          "id": "right_side_conveyor"
+        },
+        {
+          "id": "front_package_cart"
+        },
+        {
+          "id": "parcel_target"
+        },
+        {
+          "id": "parcel_white"
+        },
+        {
+          "id": "parcel_red"
+        },
+        {
+          "id": "parcel_brown_large_1"
+        },
+        {
+          "id": "parcel_brown_large_2"
+        },
+        {
+          "id": "parcel_label_small"
+        },
+        {
+          "id": "parcel_side_left"
+        },
+        {
+          "id": "parcel_side_right"
+        },
+        {
+          "id": "parcel_soft_back"
+        },
+        {
+          "id": "parcel_soft_front"
+        },
+        {
+          "id": "parcel_soft_middle"
+        },
+        {
+          "id": "parcel_soft_left_top"
+        }
+      ]
+    }
+  },
+  "scene_id": "box_to_conveyor_packages",
+  "seed": 1
+}
